@@ -1,8 +1,24 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Dueto Trajan";
+  src:
+    local("Trajan Pro"),
+    local("Trajan Pro Regular"),
+    local("TrajanPro-Regular"),
+    local("Trajan Pro 3");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+
 @theme {
   --font-family-serif: var(--font-cormorant), serif;
   --font-family-sans:  var(--font-plus-jakarta), sans-serif;
+}
+
+:root {
+  --font-family-brand: "Dueto Trajan", "Trajan Pro", "Trajan Pro 3", "Times New Roman", serif;
 }
 
 * { box-sizing: border-box; }

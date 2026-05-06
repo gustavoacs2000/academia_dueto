@@ -76,12 +76,12 @@ export default function DuetoNavbar() {
 
                     {/* ── Logo ── */}
                     <Link href="/" className="flex items-center gap-2.5 group" aria-label="Dueto Academia — página inicial">
-                        <div className="relative w-[74px] h-[50px]">
+                        <div className="relative h-12 w-[142px] sm:h-14 sm:w-[165px]">
                             <Image
-                                src="/images/dueto/brand-logo-blue.png"
+                                src="/images/dueto/brand-logo-horizontal-blue.png"
                                 alt="Logo da Dueto Academia de Música"
                                 fill
-                                sizes="74px"
+                                sizes="(max-width: 640px) 142px, 165px"
                                 priority
                                 className="object-contain object-left"
                             />

@@ -208,14 +208,14 @@ export default async function ProfessoresPage() {
       <div className="bg-[#0A1220] py-20 lg:py-28 px-6 lg:px-16 text-center relative overflow-hidden">
         {/* Staff lines */}
         <div className="pointer-events-none absolute inset-0 opacity-[0.025]" style={{ backgroundImage: "repeating-linear-gradient(180deg, transparent 0px, transparent 38px, rgba(212,168,67,0.5) 38px, rgba(212,168,67,0.5) 39px)", backgroundSize: "100% 50px" }} />
-        <p className="text-[10px] font-medium tracking-[0.22em] uppercase text-[#D4A843]/60 flex items-center justify-center gap-2 mb-4" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+        <p className="text-[10px] font-medium tracking-[0.22em] uppercase text-white/55 flex items-center justify-center gap-2 mb-4" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
           <span className="w-5 h-px bg-[#D4A843]/35" />
           Conheça o time
           <span className="w-5 h-px bg-[#D4A843]/35" />
         </p>
         <h1 className="font-normal text-white" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(2.2rem, 5vw, 3.5rem)", fontWeight: 400 }}>
           Os professores da{" "}
-          <em className="italic text-[#D4A843]/85" style={{ fontFamily: "'Cormorant Garamond', serif" }}>Dueto</em>
+          <em className="italic text-white/85" style={{ fontFamily: "'Cormorant Garamond', serif" }}>Dueto</em>
         </h1>
       </div>
 
@@ -271,7 +271,7 @@ export default async function ProfessoresPage() {
 
               {/* Content */}
               <div className="flex flex-col">
-                <p className="text-[10px] font-medium tracking-[0.2em] uppercase text-[#C8A878] flex items-center gap-2 mb-4" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                <p className="text-[10px] font-medium tracking-[0.2em] uppercase text-[#1A2E4A]/60 flex items-center gap-2 mb-4" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
                   <span className="w-4 h-px bg-[#D4A843]/40" />
                   {teacher.role}
                 </p>

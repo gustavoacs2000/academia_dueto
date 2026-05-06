@@ -83,7 +83,7 @@ export default function DuetoFooter() {
           <p className="text-[9px] font-semibold tracking-widest uppercase text-white/22 mb-4" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Cursos</p>
           <div className="flex flex-col gap-2.5">
             {COURSES.map(link => (
-              <Link key={link.href} href={link.href} className="text-sm text-white/42 hover:text-[#D4A843]/70 transition-colors duration-200" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{link.label}</Link>
+              <Link key={link.href} href={link.href} className="text-sm text-white/42 hover:text-white/80 transition-colors duration-200" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{link.label}</Link>
             ))}
           </div>
         </div>
@@ -106,7 +106,9 @@ export default function DuetoFooter() {
       {/* Bottom */}
       <div className="border-t border-white/5">
         <div className="mx-auto max-w-6xl px-6 lg:px-12 py-4">
-          <p className="text-[11px] text-white/18" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>© {year} Dueto Academia de Música. Todos os direitos reservados.</p>
+          <p className="text-[11px] text-white/18" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+            © {year} <span className="uppercase" style={{ fontFamily: "var(--font-family-brand)" }}>Dueto Academia de Música</span>. Todos os direitos reservados.
+          </p>
         </div>
       </div>
 

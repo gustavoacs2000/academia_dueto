@@ -264,14 +264,14 @@ export default async function CursosPage() {
       {/* Page header */}
       <div className="bg-[#0A1220] py-20 lg:py-28 px-6 text-center relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0 opacity-[0.025]" style={{ backgroundImage: "repeating-linear-gradient(180deg, transparent 0px, transparent 38px, rgba(212,168,67,0.5) 38px, rgba(212,168,67,0.5) 39px)", backgroundSize: "100% 50px" }} />
-        <p className="text-[10px] font-medium tracking-[0.22em] uppercase text-[#D4A843]/60 flex items-center justify-center gap-2 mb-4" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+        <p className="text-[10px] font-medium tracking-[0.22em] uppercase text-white/55 flex items-center justify-center gap-2 mb-4" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
           <span className="w-5 h-px bg-[#D4A843]/35" />
           5 instrumentos
           <span className="w-5 h-px bg-[#D4A843]/35" />
         </p>
         <h1 className="font-normal text-white mb-4" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(2.2rem, 5vw, 3.5rem)", fontWeight: 400 }}>
           Escolha o seu{" "}
-          <em className="italic text-[#D4A843]/85" style={{ fontFamily: "'Cormorant Garamond', serif" }}>instrumento</em>
+          <em className="italic text-white/85" style={{ fontFamily: "'Cormorant Garamond', serif" }}>instrumento</em>
         </h1>
         <p className="text-white/42 text-sm max-w-xl mx-auto" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
           Cada curso tem método e repertório adaptados ao instrumento e ao perfil do aluno.
@@ -311,7 +311,7 @@ export default async function CursosPage() {
                   <div className="w-16 h-16 rounded-2xl bg-[#1A2E4A]/6 flex items-center justify-center text-3xl">{course.emoji}</div>
                   <div>
                     <h2 id={`${course.id}-heading`} className="font-normal text-[#0F1820]" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "2rem", fontWeight: 400 }}>{course.name}</h2>
-                    <p className="text-sm italic text-[#C8A878]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{course.tagline}</p>
+                    <p className="text-sm italic text-[#1A2E4A]/55" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{course.tagline}</p>
                   </div>
                 </div>
 

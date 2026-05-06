@@ -200,16 +200,16 @@ export default async function DuetoHomePage() {
           <div className="absolute inset-0" style={{ background: "linear-gradient(to right, rgba(10,18,32,0.4) 0%, transparent 55%)" }} />
         </div>
 
-        {/* Content - pinned bottom */}
-        <div className="relative z-10 flex-1 flex flex-col justify-end pb-14 lg:pb-20 px-6 lg:px-16 max-w-3xl">
-          <p className="text-[#D4A843]/80 text-[10px] font-medium tracking-[0.22em] uppercase mb-4 flex items-center gap-2" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+        {/* Content */}
+        <div className="relative z-10 flex-1 flex flex-col justify-start pt-24 sm:pt-28 lg:pt-[6.5rem] px-6 lg:px-16 max-w-[36rem]">
+          <p className="text-white/70 text-[10px] font-medium tracking-[0.22em] uppercase mb-4 flex items-center gap-2" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
             <span className="w-6 h-px bg-[#D4A843]/60" />
             Brasília — DF · Desde 2015
           </p>
 
-          <h1 className="font-normal leading-[1.04] text-white mb-6" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(3.4rem, 10vw, 4.8rem)", fontWeight: 400, letterSpacing: "-0.01em" }}>
+          <h1 className="font-normal leading-[1.04] text-white mb-6 uppercase text-[2.35rem] sm:text-[3.25rem] lg:text-[4.4rem]" style={{ fontFamily: "var(--font-family-brand)", fontWeight: 400, letterSpacing: 0 }}>
             Dueto Academia<br />
-            <em className="italic text-[#D4A843]/90" style={{ fontFamily: "'Cormorant Garamond', serif" }}>de Música</em>
+            <span className="text-white/85" style={{ fontFamily: "var(--font-family-brand)" }}>de Música</span>
           </h1>
 
           <div className="flex flex-wrap gap-3">
@@ -236,7 +236,7 @@ export default async function DuetoHomePage() {
 
           {/* Left - texto */}
           <div>
-            <p className="text-[10px] font-medium tracking-[0.22em] uppercase text-[#C8A878] flex items-center gap-2 mb-5" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+            <p className="text-[10px] font-medium tracking-[0.22em] uppercase text-[#1A2E4A]/60 flex items-center gap-2 mb-5" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
               <span className="w-5 h-px bg-[#D4A843]/50" />
               Nossa filosofia
             </p>
@@ -312,7 +312,7 @@ export default async function DuetoHomePage() {
       <section className="py-20 lg:py-24 bg-[#F0EBE0]" aria-labelledby="gallery-heading">
         <div className="mx-auto max-w-6xl px-6 lg:px-16">
           <div className="mb-12 text-center">
-            <h2 id="gallery-heading" className="font-medium tracking-[0.22em] uppercase text-[#C8A878] flex items-center justify-center gap-2 mb-3" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "28px" }}>
+            <h2 id="gallery-heading" className="font-medium tracking-[0.22em] uppercase text-[#1A2E4A]/60 flex items-center justify-center gap-2 mb-3" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "28px" }}>
               <span className="w-5 h-px bg-[#D4A843]/50" />
               Galeria
               <span className="w-5 h-px bg-[#D4A843]/50" />
@@ -330,7 +330,7 @@ export default async function DuetoHomePage() {
           {/* Header */}
           <div className="mb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
-              <p className="text-[10px] font-medium tracking-[0.22em] uppercase text-[#C8A878] flex items-center gap-2 mb-3" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+              <p className="text-[10px] font-medium tracking-[0.22em] uppercase text-[#1A2E4A]/60 flex items-center gap-2 mb-3" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
                 <span className="w-5 h-px bg-[#D4A843]/50" />
                 Avaliações
               </p>
@@ -413,13 +413,13 @@ export default async function DuetoHomePage() {
 
             {/* Info */}
             <div>
-              <p className="text-[10px] font-medium tracking-[0.22em] uppercase text-[#D4A843]/60 flex items-center gap-2 mb-5" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+              <p className="text-[10px] font-medium tracking-[0.22em] uppercase text-white/55 flex items-center gap-2 mb-5" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
                 <span className="w-5 h-px bg-[#D4A843]/35" />
                 Onde estamos
               </p>
               <h2 id="location-heading" className="font-normal text-white mb-4" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 400 }}>
                 Venha nos{" "}
-                <em className="italic text-[#D4A843]/80" style={{ fontFamily: "'Cormorant Garamond', serif" }}>visitar</em>
+                <em className="italic text-white/85" style={{ fontFamily: "'Cormorant Garamond', serif" }}>visitar</em>
               </h2>
 
               <div className="flex flex-col gap-4 mb-8">
@@ -469,7 +469,7 @@ export default async function DuetoHomePage() {
 
       {/* --- 06 - CTA FINAL ------------------------------------------------- */}
       <section className="py-20 lg:py-24 bg-[#FAF6EF] text-center px-6">
-        <p className="text-[10px] font-medium tracking-[0.22em] uppercase text-[#C8A878] flex items-center justify-center gap-2 mb-4" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+        <p className="text-[10px] font-medium tracking-[0.22em] uppercase text-[#1A2E4A]/60 flex items-center justify-center gap-2 mb-4" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
           <span className="w-5 h-px bg-[#D4A843]/50" />
           Comece agora
           <span className="w-5 h-px bg-[#D4A843]/50" />
