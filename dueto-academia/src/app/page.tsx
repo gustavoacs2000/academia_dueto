@@ -3,9 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Star, MapPin } from "lucide-react";
 import GalleryCarousel from "@/components/dueto/GalleryCarousel";
+import JsonLd from "@/components/seo/JsonLd";
 import { readPhotoLibrary } from "@/lib/photoLibrary";
 import { buildResponsivePhotoStyle } from "@/lib/photoStyles";
 import { siteConfig } from "@/lib/siteMetadata";
+import { absoluteUrl, breadcrumbJsonLd, defaultOpenGraphImage } from "@/lib/seo";
 
 const MAPS_PLACE_URL =
   "https://www.google.com/maps/search/?api=1&query=QI%2025%2C%20bl.%20A%20-%20Ed.%20Real%20Mix%2C%20sala%20Cobertura%205%20-%20Guar%C3%A1%202%2C%20Bras%C3%ADlia%20-%20DF";
@@ -22,32 +24,35 @@ const FILOSOFIA_FALLBACK = {
 };
 
 export const metadata: Metadata = {
-  title: siteConfig.homeTitle,
+  title: { absolute: siteConfig.homeTitle },
   description: siteConfig.homeDescription,
+  keywords: [
+    "aulas de música em Brasília",
+    "escola de música Brasília",
+    "aula de violino Brasília",
+    "aula de piano Brasília",
+    "aula de violão Brasília",
+    "aula experimental de música Brasília",
+  ],
   alternates: {
     canonical: "/",
+    languages: {
+      "pt-BR": "/",
+    },
   },
   openGraph: {
     title: siteConfig.homeTitle,
-    description:
-      "Aulas de violino, viola de arco, violoncelo, violão e piano em Brasília.",
+    description: siteConfig.homeDescription,
     url: "/",
     siteName: siteConfig.name,
     locale: siteConfig.locale,
     type: "website",
-    images: [
-      {
-        url: siteConfig.ogImage,
-        width: 1200,
-        height: 630,
-        alt: "Dueto Academia de Música em Brasília",
-      },
-    ],
+    images: [defaultOpenGraphImage],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.homeTitle,
-    description: "Escola de música em Brasília para crianças, jovens e adultos.",
+    description: siteConfig.homeDescription,
     images: [siteConfig.ogImage],
   },
 };
@@ -143,40 +148,32 @@ export default async function DuetoHomePage() {
     mobileFocalY: "mobileFocalY" in item ? item.mobileFocalY : undefined,
     mobileZoom: "mobileZoom" in item ? item.mobileZoom : undefined,
   }));
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "MusicSchool",
-    name: siteConfig.name,
-    url: siteConfig.url,
-    telephone: siteConfig.phone,
-    image: `${siteConfig.url}${siteConfig.ogImage}`,
-    address: {
-      "@type": "PostalAddress",
-      ...siteConfig.address,
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${siteConfig.url}/#home`,
+      url: siteConfig.url,
+      name: siteConfig.homeTitle,
+      description: siteConfig.homeDescription,
+      inLanguage: siteConfig.language,
+      isPartOf: {
+        "@id": `${siteConfig.url}/#website`,
+      },
+      about: {
+        "@id": `${siteConfig.url}/#music-school`,
+      },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: absoluteUrl(heroPhoto.src),
+      },
     },
-    areaServed: "Brasília, DF",
-    sameAs: [
-      "https://www.instagram.com/duetoacademiademusica/",
-      "https://www.youtube.com/@duetoacademiademusica",
-      MAPS_PLACE_URL,
-    ],
-    makesOffer: [
-      { "@type": "Offer", itemOffered: { "@type": "Course", name: "Aulas de violino" } },
-      { "@type": "Offer", itemOffered: { "@type": "Course", name: "Aulas de viola de arco" } },
-      { "@type": "Offer", itemOffered: { "@type": "Course", name: "Aulas de violoncelo" } },
-      { "@type": "Offer", itemOffered: { "@type": "Course", name: "Aulas de violão" } },
-      { "@type": "Offer", itemOffered: { "@type": "Course", name: "Aulas de piano" } },
-    ],
-  };
+    breadcrumbJsonLd([{ name: "Início", path: "/" }]),
+  ];
 
   return (
     <div className="bg-[#FAF6EF]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={jsonLd} />
 
       {/* --- 01 - HERO ------------------------------------------------------ */}
       <section className="relative w-full min-h-[100svh] overflow-hidden flex flex-col" aria-label="Dueto Academia de Música">

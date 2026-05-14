@@ -27,9 +27,21 @@ Configuração recomendada no Cloudflare Pages:
 - Build output directory: `out`
 - Node.js: 20 ou 22
 
+## Envio do formulario de contato
+
+O formulario da pagina `/contato` envia os dados para `/api/contact`, uma Cloudflare Pages Function em `functions/api/contact.js`. O envio usa a API HTTP do Resend, mantendo a chave secreta apenas no Cloudflare Pages.
+
+Crie estas variaveis em Cloudflare Pages > Settings > Environment variables:
+
+- `RESEND_API_KEY`: chave de API do Resend.
+- `CONTACT_FROM_EMAIL`: remetente verificado no Resend, por exemplo `Dueto Academia <contato@duetoacademia.com.br>`.
+- `CONTACT_TO_EMAIL`: opcional. Se nao for preenchida, o destino padrao e `academiademusicadueto@gmail.com`.
+
+Para o Resend aceitar o envio em producao, o email ou dominio usado em `CONTACT_FROM_EMAIL` precisa estar verificado no Resend. Depois de salvar as variaveis no Cloudflare, faca um novo deploy.
+
 ## Conteúdo e imagens
 
-O site não usa backend, API interna, storage remoto ou painel de upload em produção. As imagens e textos são versionados no Git:
+As imagens e textos são versionados no Git:
 
 1. Comprima a imagem antes de adicionar ao projeto.
 2. Salve em `public/images/dueto/...`.

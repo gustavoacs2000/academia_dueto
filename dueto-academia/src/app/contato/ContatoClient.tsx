@@ -91,19 +91,47 @@ export default function ContatoClient({ contactPhoto }: ContatoClientProps) {
   const [errors, setErrors]       = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading]     = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const onChange = useCallback((field: keyof FormData, value: string) => {
     setData(prev => ({ ...prev, [field]: value }));
     setErrors(prev => { const n = { ...prev }; delete n[field]; return n; });
+    setSubmitError("");
   }, []);
 
-  const handleSubmit = useCallback(async () => {
+  const handleSubmit = useCallback(async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
     const errs = validate(data);
     if (Object.keys(errs).length > 0) { setErrors(errs); return; }
+
     setLoading(true);
-    await new Promise(r => setTimeout(r, 900));
-    setSubmitted(true);
-    setLoading(false);
+    setSubmitError("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      let result: { error?: string } = {};
+      try {
+        result = await response.json();
+      } catch {
+        result = {};
+      }
+
+      if (!response.ok) {
+        throw new Error(result.error || "Nao foi possivel enviar sua mensagem agora.");
+      }
+
+      setSubmitted(true);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "Nao foi possivel enviar sua mensagem agora.");
+    } finally {
+      setLoading(false);
+    }
   }, [data]);
 
   return (
@@ -222,7 +250,7 @@ export default function ContatoClient({ contactPhoto }: ContatoClientProps) {
                   </a>
                 </motion.div>
               ) : (
-                <div className="flex flex-col gap-5">
+                <form onSubmit={handleSubmit} className="flex flex-col gap-5">
                   {/* Name + Phone */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <Field label="Seu nome" required error={errors.name}>
@@ -268,8 +296,17 @@ export default function ContatoClient({ contactPhoto }: ContatoClientProps) {
                     Seus dados são confidenciais e usados apenas para entrar em contato sobre sua matrícula.
                   </p>
 
+                  <AnimatePresence>
+                    {submitError && (
+                      <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.18 }}
+                        className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-500" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                        <AlertCircle size={14} className="mt-0.5 shrink-0" />{submitError}
+                      </motion.p>
+                    )}
+                  </AnimatePresence>
+
                   <div className="pt-2 border-t border-stone-50">
-                    <motion.button type="button" onClick={handleSubmit} disabled={loading}
+                    <motion.button type="submit" disabled={loading}
                       className={`w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl text-sm font-medium transition-all ${loading ? "bg-stone-200 text-stone-400 cursor-wait" : "bg-[#1A2E4A] text-white hover:bg-[#243d5e]"}`}
                       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
                       whileHover={loading ? {} : { scale: 1.01 }} whileTap={loading ? {} : { scale: 0.98 }}>
@@ -277,7 +314,7 @@ export default function ContatoClient({ contactPhoto }: ContatoClientProps) {
                       {!loading && <ArrowRight size={14} />}
                     </motion.button>
                   </div>
-                </div>
+                </form>
               )}
             </div>
           </div>

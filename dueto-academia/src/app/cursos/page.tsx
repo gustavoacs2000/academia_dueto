@@ -2,29 +2,35 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Star, Clock, Users, Music } from "lucide-react";
+import JsonLd from "@/components/seo/JsonLd";
 import { readPhotoLibrary } from "@/lib/photoLibrary";
 import { siteConfig } from "@/lib/siteMetadata";
+import { absoluteUrl, breadcrumbJsonLd, defaultOpenGraphImage } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Cursos de Música em Brasília",
   description:
-    "Conheça os cursos de violino, viola de arco, violoncelo, violão e piano da Dueto Academia de Música em Brasília.",
+    "Cursos presenciais de música em Brasília para crianças e adultos: violino, viola de arco, violoncelo, violão e piano na Dueto Academia.",
+  keywords: [
+    "cursos de música em Brasília",
+    "aula de violino em Brasília",
+    "aula de viola de arco em Brasília",
+    "aula de violoncelo em Brasília",
+    "aula de violão em Brasília",
+    "aula de piano em Brasília",
+  ],
   alternates: {
     canonical: "/cursos",
+    languages: {
+      "pt-BR": "/cursos",
+    },
   },
   openGraph: {
     title: "Cursos de Música em Brasília | Dueto Academia",
     description:
       "Violino, viola de arco, violoncelo, violão e piano para crianças, jovens e adultos.",
     url: "/cursos",
-    images: [
-      {
-        url: siteConfig.ogImage,
-        width: 1200,
-        height: 630,
-        alt: "Cursos da Dueto Academia de Música em Brasília",
-      },
-    ],
+    images: [{ ...defaultOpenGraphImage, alt: "Cursos da Dueto Academia de Música em Brasília" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -257,9 +263,51 @@ function DifficultyStars({ count, label }: { count: number; label: string }) {
 
 export default async function CursosPage() {
   const photoLibrary = await readPhotoLibrary();
+  const jsonLd = [
+    breadcrumbJsonLd([
+      { name: "Início", path: "/" },
+      { name: "Cursos", path: "/cursos" },
+    ]),
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "Cursos de música em Brasília",
+      description: metadata.description,
+      itemListElement: COURSES.map((course, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: absoluteUrl(`/cursos#${course.id}`),
+        item: {
+          "@type": "Course",
+          "@id": `${siteConfig.url}/cursos#${course.id}`,
+          name: `Aulas de ${course.name} em Brasília`,
+          description: course.description,
+          provider: {
+            "@id": `${siteConfig.url}/#music-school`,
+          },
+          inLanguage: siteConfig.language,
+          courseMode: "Presencial",
+          hasCourseInstance: {
+            "@type": "CourseInstance",
+            courseMode: "Presencial",
+            inLanguage: siteConfig.language,
+            location: {
+              "@type": "Place",
+              name: siteConfig.name,
+              address: {
+                "@type": "PostalAddress",
+                ...siteConfig.address,
+              },
+            },
+          },
+        },
+      })),
+    },
+  ];
 
   return (
     <div className="bg-[#FAF6EF] pt-16">
+      <JsonLd data={jsonLd} />
 
       {/* Page header */}
       <div className="bg-[#0A1220] py-20 lg:py-28 px-6 text-center relative overflow-hidden">

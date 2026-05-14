@@ -3,33 +3,39 @@ import Image from "next/image";
 import Link from "next/link";
 import { GraduationCap, Award, Music, ArrowRight } from "lucide-react";
 import { InstagramIcon, YoutubeIcon } from "@/components/dueto/SocialBrandIcons";
+import JsonLd from "@/components/seo/JsonLd";
 import { readPhotoLibrary } from "@/lib/photoLibrary";
 import { siteConfig } from "@/lib/siteMetadata";
+import { absoluteUrl, breadcrumbJsonLd, defaultOpenGraphImage } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Professores",
+  title: "Professores de Música em Brasília",
   description:
-    "Conheça os professores da Dueto Academia de Música em Brasília, com aulas de violino, viola, violoncelo, violão e piano.",
+    "Conheça os professores de música da Dueto Academia em Brasília para aulas de violino, viola de arco, violoncelo, violão e piano.",
+  keywords: [
+    "professores de música em Brasília",
+    "professor de violino em Brasília",
+    "professor de violoncelo em Brasília",
+    "professor de violão em Brasília",
+    "professor de piano em Brasília",
+    "Dueto Academia professores",
+  ],
   alternates: {
     canonical: "/professores",
+    languages: {
+      "pt-BR": "/professores",
+    },
   },
   openGraph: {
-    title: "Professores | Dueto Academia",
+    title: "Professores de Música em Brasília | Dueto Academia",
     description:
       "Conheça a equipe de professores de música da Dueto Academia em Brasília.",
     url: "/professores",
-    images: [
-      {
-        url: siteConfig.ogImage,
-        width: 1200,
-        height: 630,
-        alt: "Professores da Dueto Academia de Música",
-      },
-    ],
+    images: [{ ...defaultOpenGraphImage, alt: "Professores da Dueto Academia de Música" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Professores | Dueto Academia",
+    title: "Professores de Música em Brasília | Dueto Academia",
     description:
       "Conheça a equipe de professores da Dueto Academia de Música.",
     images: [siteConfig.ogImage],
@@ -200,9 +206,38 @@ const ICON_MAP = {
 
 export default async function ProfessoresPage() {
   const photoLibrary = await readPhotoLibrary();
+  const jsonLd = [
+    breadcrumbJsonLd([
+      { name: "Início", path: "/" },
+      { name: "Professores", path: "/professores" },
+    ]),
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "Professores da Dueto Academia de Música",
+      itemListElement: TEACHERS.map((teacher, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: absoluteUrl(`/professores#${teacher.id}`),
+        item: {
+          "@type": "Person",
+          "@id": `${siteConfig.url}/professores#${teacher.id}`,
+          name: teacher.name,
+          jobTitle: teacher.role,
+          image: absoluteUrl(teacher.imageSrc),
+          worksFor: {
+            "@id": `${siteConfig.url}/#music-school`,
+          },
+          knowsAbout: [teacher.instrument, "Educação musical", "Aulas de música"],
+          sameAs: [teacher.instagram, teacher.youtube].filter(Boolean),
+        },
+      })),
+    },
+  ];
 
   return (
     <div className="bg-[#FAF6EF] pt-16">
+      <JsonLd data={jsonLd} />
 
       {/* ── Page header ── */}
       <div className="bg-[#0A1220] py-20 lg:py-28 px-6 lg:px-16 text-center relative overflow-hidden">
@@ -241,6 +276,7 @@ export default async function ProfessoresPage() {
           return (
             <section
               key={teacher.id}
+              id={teacher.id}
               className="px-6 lg:px-16 py-16 lg:py-24"
               style={{ background }}
             >
