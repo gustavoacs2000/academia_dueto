@@ -21,6 +21,11 @@ const COURSES = ["Violino", "Viola de Arco", "Violoncelo", "Violão", "Piano", "
 const SCHEDULES = ["Manhã (9h-12h)", "Tarde (13h-17h)", "Noite (18h-20h)", "Sábado (8h-15h)", "Qualquer horário"];
 const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=QI%2025%2C%20bl.%20A%20-%20Ed.%20Real%20Mix%2C%20sala%20Cobertura%205%20-%20Guar%C3%A1%202%2C%20Bras%C3%ADlia%20-%20DF";
+const EMAILJS_ENDPOINT = "https://api.emailjs.com/api/v1.0/email/send";
+const EMAILJS_SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "";
+const EMAILJS_TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "";
+const EMAILJS_PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "";
+
 export type ContactPhoto = {
   src: string;
   alt: string;
@@ -51,6 +56,44 @@ function maskPhone(value: string): string {
   if (d.length <= 6)  return `(${d.slice(0,2)}) ${d.slice(2)}`;
   if (d.length <= 10) return `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`;
   return `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;
+}
+
+function optional(value: string): string {
+  return value.trim() || "Nao informado";
+}
+
+async function sendContactEmail(data: FormData) {
+  if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
+    throw new Error("Envio de email ainda nao configurado.");
+  }
+
+  const response = await fetch(EMAILJS_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      service_id: EMAILJS_SERVICE_ID,
+      template_id: EMAILJS_TEMPLATE_ID,
+      user_id: EMAILJS_PUBLIC_KEY,
+      template_params: {
+        name: data.name,
+        phone: data.phone,
+        email: data.email,
+        reply_to: data.email,
+        age: optional(data.age),
+        course: data.course,
+        schedule: optional(data.schedule),
+        message: optional(data.message),
+        submitted_at: new Date().toLocaleString("pt-BR", {
+          timeZone: "America/Sao_Paulo",
+        }),
+        page_url: window.location.href,
+      },
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error("Nao foi possivel enviar sua mensagem agora.");
+  }
 }
 
 function Field({ label, error, required, children }: { label: string; error?: string; required?: boolean; children: React.ReactNode }) {
@@ -109,23 +152,7 @@ export default function ContatoClient({ contactPhoto }: ContatoClientProps) {
     setSubmitError("");
 
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-
-      let result: { error?: string } = {};
-      try {
-        result = await response.json();
-      } catch {
-        result = {};
-      }
-
-      if (!response.ok) {
-        throw new Error(result.error || "Nao foi possivel enviar sua mensagem agora.");
-      }
-
+      await sendContactEmail(data);
       setSubmitted(true);
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : "Nao foi possivel enviar sua mensagem agora.");
