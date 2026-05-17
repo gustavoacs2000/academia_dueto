@@ -29,15 +29,30 @@ Configuração recomendada no Cloudflare Pages:
 
 ## Envio do formulario de contato
 
-O formulario da pagina `/contato` envia os dados para `/api/contact`, uma Cloudflare Pages Function em `functions/api/contact.js`. O envio usa a API HTTP do Resend, mantendo a chave secreta apenas no Cloudflare Pages.
+O formulario da pagina `/contato` envia os dados diretamente para a API REST do EmailJS. Nao ha backend proprio para esse envio.
+
+Crie um Email Service e um Email Template no painel do EmailJS. No template, use estas variaveis:
+
+- `{{name}}`
+- `{{phone}}`
+- `{{email}}`
+- `{{reply_to}}`
+- `{{age}}`
+- `{{course}}`
+- `{{schedule}}`
+- `{{message}}`
+- `{{submitted_at}}`
+- `{{page_url}}`
+
+Configure o campo Reply-To do template como `{{reply_to}}`, para responder diretamente para quem preencheu o formulario.
 
 Crie estas variaveis em Cloudflare Pages > Settings > Environment variables:
 
-- `RESEND_API_KEY`: chave de API do Resend.
-- `CONTACT_FROM_EMAIL`: remetente verificado no Resend, por exemplo `Dueto Academia <contato@duetoacademia.com.br>`.
-- `CONTACT_TO_EMAIL`: opcional. Se nao for preenchida, o destino padrao e `academiademusicadueto@gmail.com`.
+- `NEXT_PUBLIC_EMAILJS_SERVICE_ID`: Service ID do EmailJS.
+- `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID`: Template ID do EmailJS.
+- `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY`: Public Key da conta EmailJS.
 
-Para o Resend aceitar o envio em producao, o email ou dominio usado em `CONTACT_FROM_EMAIL` precisa estar verificado no Resend. Depois de salvar as variaveis no Cloudflare, faca um novo deploy.
+Depois de salvar as variaveis no Cloudflare, faca um novo deploy.
 
 ## Conteúdo e imagens
 
