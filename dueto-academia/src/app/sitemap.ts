@@ -30,7 +30,7 @@ const routes = [
       "/images/dueto/teacher-jordana.jpeg",
       "/images/dueto/teacher-gabriel.jpeg",
       "/images/dueto/teacher-lucas.jpeg",
-      "/images/dueto/teacher-hellen.jpeg",
+      "/images/dueto/teacher-hellen-violoncelo.jpeg",
       "/images/dueto/teacher-alfredo.png",
     ],
   },

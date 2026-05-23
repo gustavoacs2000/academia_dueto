@@ -35,8 +35,8 @@ const DEFAULT_LIBRARY: PhotoLibrary = {
     items: [
       {
         id: "default-home-filosofia",
-        src: "/images/dueto/filosofia-sala.webp",
-        alt: "Sala de aula acolhedora da Dueto Academia",
+        src: "/images/dueto/gallery-recital-796.webp",
+        alt: "Alunos tocando violino em apresentacao da Dueto Academia",
       },
     ],
   },
@@ -208,10 +208,10 @@ const DEFAULT_LIBRARY: PhotoLibrary = {
     items: [
       {
         id: "default-prof-hellen",
-        src: "/images/dueto/teacher-hellen.jpeg",
+        src: "/images/dueto/teacher-hellen-violoncelo.jpeg",
         alt: "Hellen Alvares, professora de violoncelo",
-        focalX: 50,
-        focalY: 16,
+        focalX: 52,
+        focalY: 28,
         zoom: 100,
       },
     ],

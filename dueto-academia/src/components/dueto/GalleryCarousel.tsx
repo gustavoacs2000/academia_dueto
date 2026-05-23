@@ -59,7 +59,7 @@ export default function GalleryCarousel({ images, intervalMs = 5000 }: GalleryCa
             transform: `scale(${zoom / 100})`,
             transformOrigin: `${focalX}% ${focalY}%`,
           }}
-          priority={currentIndex === 0}
+          preload={currentIndex === 0}
         />
 
         <div

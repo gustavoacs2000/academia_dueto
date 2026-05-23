@@ -310,7 +310,7 @@ export default async function CursosPage() {
       <JsonLd data={jsonLd} />
 
       {/* Page header */}
-      <div className="bg-[#0A1220] py-20 lg:py-28 px-6 text-center relative overflow-hidden">
+      <div className="hidden bg-[#0A1220] py-20 lg:py-28 px-6 text-center relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0 opacity-[0.025]" style={{ backgroundImage: "repeating-linear-gradient(180deg, transparent 0px, transparent 38px, rgba(212,168,67,0.5) 38px, rgba(212,168,67,0.5) 39px)", backgroundSize: "100% 50px" }} />
         <p className="text-[10px] font-medium tracking-[0.22em] uppercase text-white/55 flex items-center justify-center gap-2 mb-4" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
           <span className="w-5 h-px bg-[#D4A843]/35" />
@@ -345,12 +345,12 @@ export default async function CursosPage() {
         <section
           key={course.id}
           id={course.id}
-          className="py-20 lg:py-28 px-6 lg:px-16 scroll-mt-16"
+          className="py-12 lg:py-7 px-6 lg:px-16 scroll-mt-16"
           style={{ background: `linear-gradient(160deg, ${course.bgFrom} 0%, ${course.bgTo} 100%)` }}
           aria-labelledby={`${course.id}-heading`}
         >
           <div className="mx-auto max-w-6xl">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
 
               {/* Left — main info */}
               <div>
@@ -384,24 +384,37 @@ export default async function CursosPage() {
                 </div>
 
                 {/* Description */}
-                <p className="text-sm leading-relaxed text-stone-500 mb-6" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{course.description}</p>
+                <p className="hidden text-sm leading-relaxed text-stone-500 mb-6" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{course.description}</p>
 
-                {/* Highlight badge */}
-                {course.highlight && (
-                  <div className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-[#D4A843]/25 bg-[#D4A843]/8 text-xs text-[#1A2E4A]/70 mb-6" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                    <Star size={11} className="text-[#D4A843] fill-[#D4A843]" />
-                    {course.highlight}
+                <div className="mb-7 text-sm leading-relaxed text-stone-500" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                  <p className="text-sm uppercase text-stone-600 mb-2">
+                    O que você vai aprender
+                  </p>
+                  <div className="space-y-1">
+                    {course.content.map((item) => (
+                      <p key={item}>{item}</p>
+                    ))}
                   </div>
-                )}
+                </div>
 
-                {/* CTA */}
-                <Link href={`/contato?curso=${course.id}`} className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1A2E4A] text-white text-sm font-medium hover:bg-[#243d5e] transition-all" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                  Matricular-se em {course.name}
-                  <ArrowRight size={13} />
-                </Link>
+                <div className="flex flex-wrap items-center gap-0">
+                  {/* Highlight badge */}
+                  {course.highlight && (
+                    <div className="inline-flex items-center gap-2 px-3 py-2 rounded-l-xl rounded-r-none border border-[#D4A843]/25 bg-[#D4A843]/8 text-xs text-[#1A2E4A]/70" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                      <Star size={11} className="text-[#D4A843] fill-[#D4A843]" />
+                      {course.highlight}
+                    </div>
+                  )}
+
+                  {/* CTA */}
+                  <Link href={`/contato?curso=${course.id}`} className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1A2E4A] text-white text-sm font-medium hover:bg-[#243d5e] transition-all" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                    Matricular-se em {course.name}
+                    <ArrowRight size={13} />
+                  </Link>
+                </div>
 
                 {/* Levels */}
-                <div className="mt-6 rounded-2xl border border-[#1A2E4A]/8 bg-white p-6">
+                <div className="hidden mt-6 rounded-2xl border border-[#1A2E4A]/8 bg-white p-6">
                   <p className="text-[9px] font-semibold tracking-widest uppercase text-stone-400 mb-4" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Turmas disponíveis</p>
                   <div className="flex flex-col gap-3">
                     {course.levels.map((level, i) => (
@@ -423,7 +436,7 @@ export default async function CursosPage() {
 
               {/* Right — content + levels */}
               <div className="flex flex-col gap-6">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#1A2E4A]/8 bg-stone-100 shadow-lg shadow-[#1A2E4A]/10">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-[#1A2E4A]/8 bg-stone-100 shadow-lg shadow-[#1A2E4A]/10">
                   <Image
                     src={coursePhoto.src}
                     alt={coursePhoto.alt}
@@ -435,13 +448,13 @@ export default async function CursosPage() {
                     blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/wAARCAAIAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABgUE/8QAHhAAAQQCAwAAAAAAAAAAAAAAAQIDBAUREiEx/8QAFAEBAAAAAAAAAAAAAAAAAAAAAP/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8AqzWtnas6fXpaSYeM3LiuZiCeqiKD/9k="
                   />
                   <div
-                    className="absolute inset-0 pointer-events-none"
+                    className="hidden absolute inset-0 pointer-events-none"
                     style={{ background: "linear-gradient(to top, rgba(10,18,32,0.45) 0%, rgba(10,18,32,0) 60%)" }}
                   />
                 </div>
 
                 {/* Content */}
-                <div className="rounded-2xl border border-[#1A2E4A]/8 bg-white p-6">
+                <div className="hidden rounded-2xl border border-[#1A2E4A]/8 bg-white p-6">
                   <p className="text-[9px] font-semibold tracking-widest uppercase text-stone-400 mb-4" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>O que você vai aprender</p>
                   <div className="flex flex-col gap-2.5">
                     {course.content.map((item) => (
@@ -454,7 +467,7 @@ export default async function CursosPage() {
                 </div>
 
                 {/* Teacher */}
-                <p className="text-xs text-stone-400 text-right" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                <p className="text-xs text-stone-400 text-center" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
                   Ministrado por <span className="text-[#1A2E4A]/60 font-medium">{course.teacher}</span>
                 </p>
               </div>

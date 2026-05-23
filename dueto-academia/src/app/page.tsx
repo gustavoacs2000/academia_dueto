@@ -19,8 +19,8 @@ const HERO_FALLBACK = {
   alt: "Aluna tocando violino na Dueto Academia de Música",
 };
 const FILOSOFIA_FALLBACK = {
-  src: "/images/dueto/filosofia-sala.webp",
-  alt: "Sala de aula acolhedora da Dueto Academia",
+  src: "/images/dueto/gallery-recital-796.webp",
+  alt: "Alunos tocando violino em apresentação da Dueto Academia",
 };
 
 export const metadata: Metadata = {
@@ -184,7 +184,7 @@ export default async function DuetoHomePage() {
             src={heroPhoto.src}
             alt={heroPhoto.alt}
             fill
-            priority
+            preload
             sizes="100vw"
             className="object-cover dueto-responsive-photo"
             style={buildResponsivePhotoStyle(heroPhoto)}
@@ -229,7 +229,7 @@ export default async function DuetoHomePage() {
 
       {/* --- 02 - FILOSOFIA ------------------------------------------------- */}
       <section className="py-24 lg:py-32 px-6 lg:px-16 bg-[#FAF6EF]" aria-labelledby="filosofia-heading">
-        <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-12 lg:gap-20 items-center">
+        <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-[0.92fr_1fr] gap-12 lg:gap-20 items-center">
 
           {/* Left - texto */}
           <div>
@@ -269,7 +269,7 @@ export default async function DuetoHomePage() {
               </p>
             </div>
 
-            <div className="mt-9 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="hidden">
               {[
                 { value: "10+", label: "Anos de história"     },
                 { value: "200+", label: "Alunos formados"     },
@@ -286,10 +286,10 @@ export default async function DuetoHomePage() {
           </div>
 
           {/* Right - image */}
-          <div className="relative">
+          <div className="relative w-full max-w-[29rem] justify-self-end">
             {/* Decorative blob */}
-            <div className="absolute inset-6 rounded-3xl opacity-50" style={{ background: "linear-gradient(135deg, #F0E4D0 0%, #E8D4C0 100%)" }} />
-            <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden border border-[#1A2E4A]/6 shadow-xl shadow-[#1A2E4A]/8">
+            <div className="hidden absolute inset-6 rounded-3xl opacity-50" style={{ background: "linear-gradient(135deg, #F0E4D0 0%, #E8D4C0 100%)" }} />
+            <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-[#1A2E4A]/6 shadow-xl shadow-[#1A2E4A]/8">
               <Image
                 src={filosofiaPhoto.src}
                 alt={filosofiaPhoto.alt}

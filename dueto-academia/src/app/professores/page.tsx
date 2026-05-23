@@ -56,7 +56,7 @@ const TEACHER_PHOTO_DEFAULTS = {
   jordana: { focalX: 50, focalY: 18, zoom: 100 },
   gabriel: { focalX: 50, focalY: 18, zoom: 100 },
   lucas: { focalX: 44, focalY: 20, zoom: 106 },
-  hellen: { focalX: 50, focalY: 16, zoom: 100 },
+  hellen: { focalX: 52, focalY: 28, zoom: 100 },
   alfredo: { focalX: 42, focalY: 50 },
 } as const;
 
@@ -160,7 +160,7 @@ const TEACHERS = [
     name: "Hellen Alvares",
     role: "Professora de Violoncelo",
     instrument: "Violoncelo",
-    imageSrc: "/images/dueto/teacher-hellen.jpeg",
+    imageSrc: "/images/dueto/teacher-hellen-violoncelo.jpeg",
     imageAlt: "Hellen Alvares, professora de violoncelo",
     bio: [
       "Educadora musical e violoncelista, atuante em Brasilia-DF, com experiencia no ensino coletivo de cordas e em projetos culturais para criancas, jovens e adultos.",
@@ -240,7 +240,7 @@ export default async function ProfessoresPage() {
       <JsonLd data={jsonLd} />
 
       {/* ── Page header ── */}
-      <div className="bg-[#0A1220] py-20 lg:py-28 px-6 lg:px-16 text-center relative overflow-hidden">
+      <div className="hidden bg-[#0A1220] py-20 lg:py-28 px-6 lg:px-16 text-center relative overflow-hidden">
         {/* Staff lines */}
         <div className="pointer-events-none absolute inset-0 opacity-[0.025]" style={{ backgroundImage: "repeating-linear-gradient(180deg, transparent 0px, transparent 38px, rgba(212,168,67,0.5) 38px, rgba(212,168,67,0.5) 39px)", backgroundSize: "100% 50px" }} />
         <p className="text-[10px] font-medium tracking-[0.22em] uppercase text-white/55 flex items-center justify-center gap-2 mb-4" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
@@ -277,7 +277,7 @@ export default async function ProfessoresPage() {
             <section
               key={teacher.id}
               id={teacher.id}
-              className="px-6 lg:px-16 py-16 lg:py-24"
+              className="px-6 lg:px-16 py-12 lg:py-11"
               style={{ background }}
             >
             <div
@@ -285,8 +285,8 @@ export default async function ProfessoresPage() {
             >
               {/* Photo */}
               <div className="relative">
-                <div className="absolute inset-4 rounded-2xl opacity-40" style={{ background: "linear-gradient(145deg, #C8A878 0%, #1A2E4A 100%)" }} />
-                <div className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden border border-[#1A2E4A]/8 shadow-xl shadow-[#1A2E4A]/10">
+                <div className="hidden absolute inset-4 rounded-2xl opacity-40" style={{ background: "linear-gradient(145deg, #C8A878 0%, #1A2E4A 100%)" }} />
+                <div className="relative w-full aspect-[3/4] rounded-xl overflow-hidden border border-[#1A2E4A]/8 shadow-xl shadow-[#1A2E4A]/10">
                   <Image
                     src={teacherPhoto.src}
                     alt={teacherPhoto.alt}
@@ -356,7 +356,7 @@ export default async function ProfessoresPage() {
                 </div>
 
                 {/* Actions */}
-                <div className="flex flex-wrap gap-3">
+                <div className="hidden flex-wrap gap-3">
                   <Link href="/contato" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1A2E4A] text-white text-sm font-medium hover:bg-[#243d5e] transition-all" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
                     Agendar aula com {teacher.name.split(" ")[0]}
                     <ArrowRight size={13} />

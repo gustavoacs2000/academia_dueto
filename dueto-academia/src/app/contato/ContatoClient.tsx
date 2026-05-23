@@ -98,7 +98,7 @@ async function sendContactEmail(data: FormData) {
 
 function Field({ label, error, required, children }: { label: string; error?: string; required?: boolean; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex flex-col gap-1">
       <label className="text-xs font-medium text-[#1A2E4A]/65" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
         {label}{required && <span className="text-red-400 ml-0.5">*</span>}
       </label>
@@ -116,7 +116,7 @@ function Field({ label, error, required, children }: { label: string; error?: st
 }
 
 const inputCls = (hasError?: boolean) =>
-  `w-full px-4 py-2.5 rounded-xl border text-sm outline-none transition-all duration-200 bg-white text-[#0F1820] placeholder:text-stone-300 ${
+  `w-full px-4 py-2 rounded-xl border text-sm outline-none transition-all duration-200 bg-white text-[#0F1820] placeholder:text-stone-300 ${
     hasError ? "border-red-300 focus:border-red-400" : "border-[#1A2E4A]/10 focus:border-[#1A2E4A]/35 focus:ring-2 focus:ring-[#1A2E4A]/5"
   }`;
 
@@ -165,7 +165,7 @@ export default function ContatoClient({ contactPhoto }: ContatoClientProps) {
     <div className="bg-[#FAF6EF] pt-16">
 
       {/* Page header */}
-      <div className="bg-[#0A1220] py-20 lg:py-28 px-6 text-center relative overflow-hidden">
+      <div className="hidden bg-[#0A1220] py-20 lg:py-28 px-6 text-center relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0 opacity-[0.025]" style={{ backgroundImage: "repeating-linear-gradient(180deg, transparent 0px, transparent 38px, rgba(212,168,67,0.5) 38px, rgba(212,168,67,0.5) 39px)", backgroundSize: "100% 50px" }} />
         <p className="text-[10px] font-medium tracking-[0.22em] uppercase text-white/55 flex items-center justify-center gap-2 mb-4" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
           <span className="w-5 h-px bg-[#D4A843]/35" />
@@ -182,8 +182,8 @@ export default function ContatoClient({ contactPhoto }: ContatoClientProps) {
       </div>
 
       {/* Main content */}
-      <div className="mx-auto max-w-6xl px-6 lg:px-16 py-20 lg:py-28">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-12 lg:gap-16 items-start">
+      <div className="mx-auto max-w-5xl px-6 lg:px-12 py-12 lg:py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-[0.92fr_1.1fr] gap-10 lg:gap-12 items-start">
 
           {/* LEFT - Image + info */}
           <div className="flex flex-col gap-8">
@@ -202,7 +202,7 @@ export default function ContatoClient({ contactPhoto }: ContatoClientProps) {
             </div>
 
             {/* Contact info */}
-            <div className="flex flex-col gap-4">
+            <div className="hidden flex-col gap-4">
               {[
                 { icon: <MapPin size={16}/>,     label: "Endereço", value: "QI 25, bl. A - Ed. Real Mix, sala Cobertura 5 - Guará 2", href: MAPS_URL },
                 { icon: <WhatsAppIcon />,            label: "WhatsApp", value: "(61) 99502-9627", href: "https://wa.me/5561995029627" },
@@ -251,14 +251,14 @@ export default function ContatoClient({ contactPhoto }: ContatoClientProps) {
           </div>
 
           {/* RIGHT - Form */}
-          <div className="rounded-2xl border border-[#1A2E4A]/8 bg-white overflow-hidden shadow-xl shadow-[#1A2E4A]/6">
+          <div className="rounded-xl border border-[#1A2E4A]/8 bg-white overflow-hidden shadow-xl shadow-[#1A2E4A]/6">
             {/* Navy header */}
-            <div className="bg-[#1A2E4A] px-7 py-5">
+            <div className="bg-[#1A2E4A] px-6 py-5">
               <p className="text-white font-normal text-base" style={{ fontFamily: "'Cormorant Garamond', serif" }}>Formulário de contato</p>
               <p className="text-white/40 text-[10px] mt-0.5" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Valor simbólico de R$ 20 · Desconto na matrícula</p>
             </div>
 
-            <div className="px-7 py-7">
+            <div className="px-6 py-5">
               {submitted ? (
                 <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] as const }}
                   className="flex flex-col items-center text-center py-8 gap-5">
@@ -277,7 +277,8 @@ export default function ContatoClient({ contactPhoto }: ContatoClientProps) {
                   </a>
                 </motion.div>
               ) : (
-                <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                <>
+                <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                   {/* Name + Phone */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <Field label="Seu nome" required error={errors.name}>
@@ -316,7 +317,7 @@ export default function ContatoClient({ contactPhoto }: ContatoClientProps) {
 
                   {/* Message */}
                   <Field label="Mensagem (opcional)">
-                    <textarea value={data.message} onChange={e => onChange("message", e.target.value)} placeholder="Conte sobre você, seus objetivos musicais ou qualquer dúvida..." rows={3} className={`${inputCls()} resize-none`} style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }} />
+                    <textarea value={data.message} onChange={e => onChange("message", e.target.value)} placeholder="Conte sobre você, seus objetivos musicais ou qualquer dúvida..." rows={2} className={`${inputCls()} min-h-16 resize-none`} style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }} />
                   </Field>
 
                   <p className="text-[10px] text-stone-400" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
@@ -332,9 +333,9 @@ export default function ContatoClient({ contactPhoto }: ContatoClientProps) {
                     )}
                   </AnimatePresence>
 
-                  <div className="pt-2 border-t border-stone-50">
+                  <div>
                     <motion.button type="submit" disabled={loading}
-                      className={`w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl text-sm font-medium transition-all ${loading ? "bg-stone-200 text-stone-400 cursor-wait" : "bg-[#1A2E4A] text-white hover:bg-[#243d5e]"}`}
+                      className={`w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-medium transition-all ${loading ? "bg-stone-200 text-stone-400 cursor-wait" : "bg-[#1A2E4A] text-white hover:bg-[#243d5e]"}`}
                       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
                       whileHover={loading ? {} : { scale: 1.01 }} whileTap={loading ? {} : { scale: 0.98 }}>
                       {loading ? "Enviando..." : "Agendar aula experimental"}
@@ -342,6 +343,25 @@ export default function ContatoClient({ contactPhoto }: ContatoClientProps) {
                     </motion.button>
                   </div>
                 </form>
+                <div className="mt-5 flex flex-col gap-2.5">
+                  {[
+                    { icon: <MapPin size={14}/>,         label: "Endereço", value: "QI 25, bl. A - Ed. Real Mix, sala Cobertura 5 - Guará 2", href: MAPS_URL },
+                    { icon: <WhatsAppIcon />,            label: "WhatsApp", value: "(61) 99502-9627", href: "https://wa.me/5561995029627" },
+                    { icon: <InstagramIcon size={14} />, label: "Instagram", value: "@duetoacademiademusica", href: "https://www.instagram.com/duetoacademiademusica/" },
+                    { icon: <YoutubeIcon size={14} />,   label: "YouTube",   value: "@duetoacademiademusica", href: "https://www.youtube.com/@duetoacademiademusica" },
+                  ].map(({ icon, label, value, href }) => (
+                    <div key={label} className="flex items-center gap-3">
+                      <div className="w-7 h-7 rounded-lg bg-[#1A2E4A]/6 border border-[#1A2E4A]/8 flex items-center justify-center text-[#1A2E4A]/50 shrink-0">
+                        {icon}
+                      </div>
+                      <div>
+                        <p className="text-[9px] text-stone-400" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{label}</p>
+                        <a href={href} target="_blank" rel="noopener noreferrer" className="text-xs text-[#1A2E4A]/75 hover:text-[#1A2E4A] transition-colors" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{value}</a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                </>
               )}
             </div>
           </div>

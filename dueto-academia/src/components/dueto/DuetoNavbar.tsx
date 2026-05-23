@@ -82,7 +82,7 @@ export default function DuetoNavbar() {
                                 alt="Logo da Dueto Academia de Música"
                                 fill
                                 sizes="(max-width: 640px) 142px, 165px"
-                                priority
+                                preload
                                 className="object-contain object-left"
                             />
                         </div>
