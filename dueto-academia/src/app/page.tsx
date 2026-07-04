@@ -11,7 +11,7 @@ import { absoluteUrl, breadcrumbJsonLd, defaultOpenGraphImage } from "@/lib/seo"
 
 const MAPS_PLACE_URL =
   "https://www.google.com/maps/search/?api=1&query=QI%2025%2C%20bl.%20A%20-%20Ed.%20Real%20Mix%2C%20sala%20Cobertura%205%20-%20Guar%C3%A1%202%2C%20Bras%C3%ADlia%20-%20DF";
-const MAPS_REVIEWS_URL = "https://share.google/sxQ1tfg1loNyqrYFp";
+const MAPS_REVIEWS_URL = "https://share.google/bu1mjkRi7PTrKvnhJ";
 const MAPS_EMBED_URL =
   "https://www.google.com/maps?hl=pt-BR&q=QI%2025%2C%20bl.%20A%20-%20Ed.%20Real%20Mix%2C%20sala%20Cobertura%205%20-%20Guar%C3%A1%202%2C%20Bras%C3%ADlia%20-%20DF&z=17&output=embed";
 const HERO_FALLBACK = {
@@ -22,6 +22,10 @@ const FILOSOFIA_FALLBACK = {
   src: "/images/dueto/gallery-recital-796.webp",
   alt: "Alunos tocando violino em apresentação da Dueto Academia",
 };
+
+/** Google Reviews aggregate data */
+const GOOGLE_RATING = 5.0;
+const GOOGLE_REVIEW_COUNT = 33;
 
 export const metadata: Metadata = {
   title: { absolute: siteConfig.homeTitle },
@@ -57,44 +61,62 @@ export const metadata: Metadata = {
   },
 };
 
-// --- Data --------------------------------------------------------------------
+// --- Data (Google Reviews – real reviews from Google Maps) --------------------
 
 const REVIEWS = [
   {
     id: 1,
-    name: "Maria Augusta",
-    avatar: "/images/dueto/maria_augusta.png",
-    initials: "",
+    name: "Samira Amorim",
+    initials: "SA",
     rating: 5,
-    text: "Minha filha tem 7 anos e está apaixonada pelas aulas de violino. A professora Ana Clara é incrível — paciente, carinhosa e muito competente. Recomendo sem hesitar!",
-    date: "Há 2 semanas",
+    text: "A escola Duetto é maravilhosa, os profissionais são extremamente cordiais e competentes, queria destacar minha querida professora Hellen é um doce de pessoa estou encantada com minhas aulas de Cello, e o Guilherme e Jordana são uns queridos muito cordiais e as instalações da escola são bem novinhas tudo pensando com muito carinho, enfim tudo EXCELENTE!!",
+    date: "Há 1 mês",
+    source: "Google" as const,
   },
   {
     id: 2,
-    name: "Nathalie Amorim",
-    avatar: "/images/dueto/nathalie_amorim.png",
-    initials: "",
+    name: "Gabriel Felipe",
+    initials: "GF",
     rating: 5,
-    text: "Comecei aos 42 anos sem nunca ter tocado nenhum instrumento. O Rafael tem um método excepcional para adultos. Em 6 meses já estou tocando peças que eu não imaginava.",
-    date: "Há 1 mês",
+    text: "Faço aulas de violino aqui e recomendo muito! A academia é excelente, com professores bem capacitados e um ambiente ótimo para aprender. Um destaque especial para a professora Jordana, que é extremamente dedicada e faz toda a diferença nas aulas!",
+    date: "Há 2 meses",
+    source: "Google" as const,
   },
   {
     id: 3,
-    name: "Andre Barros",
-    avatar: "/images/dueto/andre_barros.png",
-    initials: "",
+    name: "danielle branco",
+    initials: "DB",
     rating: 5,
-    text: "Ambiente acolhedor, professores dedicados e metodologia diferenciada. Meu filho participa do recital semestral e a evolução dele é visível. Escola incrível!",
-    date: "Há 3 semanas",
+    text: "Aprender violino aqui tem sido uma experiência transformadora. A professora Jordana é simplesmente incrível — os dois são pacientes, dedicados e apaixonados pelo que fazem. Ela consegue transmitir confiança e inspiração em cada aula, tornando o aprendizado leve e motivador.",
+    date: "Há 2 meses",
+    source: "Google" as const,
   },
   {
     id: 4,
-    name: "Pedro Vasques",
-    avatar: "/images/dueto/pedro_vasques.png",
-    initials: "",
+    name: "Maria Augusta",
+    initials: "MA",
     rating: 5,
-    text: "A Dueto transformou minha relação com a música. Aprendo violão há 8 meses e o Professor Rafael tem uma habilidade rara de ensinar com leveza e profundidade ao mesmo tempo.",
+    text: "Foi espetacular. Minha filha quem faz aulas de violino no Estúdio Dueto. E desde o primeiro dia de aula que vi o quanto o Prof. Guilherme é atento aos detalhes. Paciente e amável. Ótimo professor. Parabéns.",
+    date: "Há 3 anos",
+    source: "Google" as const,
+  },
+  {
+    id: 5,
+    name: "Mário Júnio",
+    initials: "MJ",
+    rating: 5,
+    text: "Academia excelente!! Os proprietários são extremamente profissionais e acolhedores, assim como os demais professores. Super indico!",
+    date: "Há 1 semana",
+    source: "Google" as const,
+  },
+  {
+    id: 6,
+    name: "Maísa Aguiar",
+    initials: "MA",
+    rating: 5,
+    text: "Excelente escola de música. Ambiente agradável e professores dedicados. Meu filho evoluiu muito rápido no violino!",
     date: "Há 2 meses",
+    source: "Google" as const,
   },
 ];
 
@@ -329,7 +351,7 @@ export default async function DuetoHomePage() {
             <div>
               <p className="text-[10px] font-medium tracking-[0.22em] uppercase text-[#1A2E4A]/60 flex items-center gap-2 mb-3" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
                 <span className="w-5 h-px bg-[#D4A843]/50" />
-                Avaliações
+                Avaliações no Google
               </p>
               <h2 id="reviews-heading" className="font-normal text-[#0F1820]" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 400 }}>
                 O que nossos alunos{" "}
@@ -343,23 +365,38 @@ export default async function DuetoHomePage() {
               rel="noopener noreferrer"
               className="flex items-center gap-3 px-5 py-3 rounded-xl border border-[#1A2E4A]/8 bg-white transition-colors hover:border-[#1A2E4A]/25"
             >
+              {/* Google "G" icon */}
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18A10.96 10.96 0 0 0 1 12c0 1.77.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+              </svg>
               <div className="flex flex-col items-center">
-                <span className="font-normal text-[#0F1820] leading-none" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.8rem" }}>5.0</span>
+                <span className="font-normal text-[#0F1820] leading-none" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.8rem" }}>{GOOGLE_RATING.toFixed(1)}</span>
                 <Stars count={5} />
-                <span className="text-[9px] text-stone-400 mt-1" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Google Reviews</span>
+                <span className="text-[9px] text-stone-400 mt-1" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{GOOGLE_REVIEW_COUNT} avaliações</span>
               </div>
             </Link>
           </div>
 
           {/* Review cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {REVIEWS.map((review) => (
               <div key={review.id} className="flex flex-col bg-white rounded-2xl border border-stone-100 p-5 hover:border-[#1A2E4A]/10 hover:shadow-lg hover:shadow-[#1A2E4A]/5 transition-all duration-300">
-                {/* Stars */}
-                <Stars count={review.rating} />
+                {/* Stars + Google source */}
+                <div className="flex items-center justify-between mb-1">
+                  <Stars count={review.rating} />
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Avaliação do Google" className="opacity-40">
+                    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z" fill="#4285F4"/>
+                    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                    <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18A10.96 10.96 0 0 0 1 12c0 1.77.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+                    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                  </svg>
+                </div>
 
                 {/* Text */}
-                <p className="text-base leading-relaxed text-stone-700 my-4 flex-1 italic" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                <p className="text-base leading-relaxed text-stone-700 my-3 flex-1 italic" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                   &ldquo;{review.text}&rdquo;
                 </p>
 
@@ -368,16 +405,8 @@ export default async function DuetoHomePage() {
 
                 {/* Author */}
                 <div className="flex items-center gap-3">
-                  <div className="relative w-9 h-9 rounded-full overflow-hidden bg-[#1A2E4A]/8 shrink-0 flex items-center justify-center">
-                    <Image
-                      src={review.avatar}
-                      alt={review.name}
-                      fill
-                      sizes="36px"
-                      className="object-cover"
-                    />
-                    {/* Fallback initials shown via CSS if image fails */}
-                    <span className="text-xs font-semibold text-[#1A2E4A]/60 absolute" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                  <div className="w-9 h-9 rounded-full bg-[#1A2E4A]/8 shrink-0 flex items-center justify-center">
+                    <span className="text-xs font-semibold text-[#1A2E4A]/60" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
                       {review.initials}
                     </span>
                   </div>
@@ -397,7 +426,7 @@ export default async function DuetoHomePage() {
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#1A2E4A]/20 text-[#1A2E4A] text-sm font-medium hover:bg-white transition-colors"
               style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
             >
-              Ver avaliações e fotos no Google
+              Ver todas as {GOOGLE_REVIEW_COUNT} avaliações no Google
             </Link>
           </div>
         </div>
