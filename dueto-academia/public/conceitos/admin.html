@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dueto · Painel admin</title>
+<meta name="claude:search" content="Protótipo de painel administrativo para o site de uma academia de música. Depois de entrar, a pessoa edita textos, cursos, professores, depoimentos, contato e horários, e troca a foto de capa e as fotos da galeria. As mudanças aparecem nas três versões do site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--azul:#1D4570;--bg:#f4f6f9;--card:#fff;--ink:#14263d;--sub:#5d6a7a;--linha:#dde3ea;--ok:#1f8a5b;--erro:#c0392b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Libre Baskerville",serif;font-weight:400;margin:0;color:var(--azul)}
+button,input,textarea{font:inherit}
+input,textarea{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--linha);border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid #1d457055;border-color:var(--azul)}
+label{display:block;font-size:13px;font-weight:600;color:var(--sub);margin:14px 0 6px}
+.btn{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--azul);background:var(--azul);color:#fff;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.sec{background:#fff;color:var(--azul)}
+.btn.peq{min-height:36px;padding:0 12px;font-size:13px}
+.btn.perigo{border-color:var(--erro);color:var(--erro);background:#fff}
+.btn:focus-visible,a:focus-visible{outline:3px solid #1d457066;outline-offset:2px}
+/* login */
+#login{min-height:calc(100vh - 38px);display:grid;place-items:center;padding:20px;background:var(--azul)}
+#login form{background:#fff;border-radius:16px;padding:36px;width:min(400px,100%);text-align:center}
+#login img{width:120px;margin:0 auto 12px;display:block}
+#login p{color:var(--sub);font-size:14px}
+#login .erro{color:var(--erro);min-height:20px;font-size:14px}
+/* painel */
+#painel{display:none;grid-template-columns:240px minmax(0,1fr);min-height:calc(100vh - 38px)}
+aside{background:var(--azul);color:#fff;padding:20px 14px;position:sticky;top:38px;height:calc(100vh - 38px);display:flex;flex-direction:column;gap:4px}
+aside .marca{display:flex;align-items:center;gap:10px;padding:4px 8px 20px;font-family:"Libre Baskerville",serif}
+aside .marca img{height:32px}
+aside button{all:unset;cursor:pointer;padding:11px 12px;border-radius:8px;font-weight:500;color:#ffffffcc}
+aside button[aria-selected=true]{background:#ffffff1f;color:#fff}
+aside button:focus-visible{outline:2px solid #fff}
+aside .fim{margin-top:auto;font-size:13px;color:#ffffffaa;padding:8px}
+aside .fim a{color:#fff;display:block;padding:4px 0}
+main{padding:24px clamp(16px,3vw,40px) 120px}
+.topo{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.topo h1{font-size:28px}
+.aviso{background:#fff8e1;border:1px solid #f1d98a;border-radius:10px;padding:12px 16px;font-size:14px;margin-bottom:20px;color:#6b5512}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:12px;padding:20px;margin-bottom:16px}
+.card h2{font-size:19px;margin-bottom:4px}
+.card .dica{color:var(--sub);font-size:13px;margin:0 0 6px}
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 16px}
+.item{border:1px solid var(--linha);border-radius:10px;padding:14px 16px;margin-top:12px;background:#fbfcfd}
+.item .acoes{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-top:10px}
+.foto-ed{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.foto-ed .prev{width:120px;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#e8edf3;flex:none;display:grid;place-items:center;color:var(--sub);font-size:12px;text-align:center}
+.foto-ed .prev img{width:100%;height:100%;object-fit:cover}
+.foto-ed .bts{display:flex;flex-direction:column;gap:6px}
+.galgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--linha);padding:12px clamp(16px,3vw,40px);display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.barra .st{margin-right:auto;font-size:14px;color:var(--sub)}
+.barra .st.sujo{color:#b26a00;font-weight:600}
+.barra .st.ok{color:var(--ok);font-weight:600}
+.ver{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:800px){#painel{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:10px}aside .marca,aside .fim{display:none}aside button{flex:none}}
+.ph{width:100%;height:100%;display:grid;place-items:center;background:#e8edf3;color:var(--sub);font-size:12px}
+</style>
+</head>
+<body>
+<div id="login">
+  <form id="f-login">
+    <img src="logo-azul.png" alt="Dueto Academia de Música">
+    <h1 style="font-size:22px">Painel da Dueto</h1>
+    <p>Protótipo: use a senha <b>dueto</b> para entrar.</p>
+    <label for="senha" style="text-align:left">Senha</label>
+    <input id="senha" type="password" autocomplete="current-password">
+    <p class="erro" id="erro"></p>
+    <button class="btn" style="width:100%;justify-content:center">Entrar</button>
+  </form>
+</div>
+
+<div id="painel">
+  <aside role="tablist" aria-label="Seções">
+    <div class="marca"><img src="icone-branco.png" alt=""><span>Painel Dueto</span></div>
+    <div class="fim">Ver o site:<span id="links-ver"></span><a href="#" id="sair">Sair</a></div>
+  </aside>
+  <main id="conteudo"></main>
+  <div class="barra">
+    <span class="st" id="st">Tudo salvo</span>
+    <button class="btn perigo peq" id="restaurar">Restaurar conteúdo original</button>
+    <button class="btn sec" id="copiar">Copiar dados</button>
+    <button class="btn" id="salvar">Salvar alterações</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+{
+  duetoBarra("admin.html");
+  let d = duetoCarregar();
+  let aba = "geral";
+  let sujo = false;
+  const $ = id => document.getElementById(id);
+
+  // ---------- login (só demonstração; no site real a senha fica no servidor) ----------
+  const entrar = () => { $("login").style.display = "none"; $("painel").style.display = "grid"; desenhar(); };
+  try { if (sessionStorage.getItem("dueto-admin") === "1") entrar(); } catch (e) {}
+  $("f-login").addEventListener("submit", e => {
+    e.preventDefault();
+    if ($("senha").value.trim().toLowerCase() === "dueto") { try { sessionStorage.setItem("dueto-admin", "1"); } catch (e) {} entrar(); }
+    else $("erro").textContent = "Senha incorreta.";
+  });
+  $("sair").onclick = e => { e.preventDefault(); try { sessionStorage.removeItem("dueto-admin"); } catch (e) {} location.reload(); };
+  $("links-ver").innerHTML = DUETO_VERSOES.filter(v => v.arq !== "admin.html").map(v => `<a href="${v.arq}">${v.nome}</a>`).join("");
+
+  // ---------- abas ----------
+  const ABAS = [
+    ["geral", "Textos da página"],
+    ["cursos", "Cursos"],
+    ["professores", "Professores"],
+    ["fotos", "Fotos"],
+    ["depoimentos", "Depoimentos"],
+    ["contato", "Contato e horários"]
+  ];
+  const aside = document.querySelector("aside");
+  ABAS.forEach(([id, nome]) => {
+    const b = document.createElement("button");
+    b.setAttribute("role", "tab"); b.textContent = nome; b.dataset.aba = id;
+    b.onclick = () => { aba = id; desenhar(); };
+    aside.insertBefore(b, aside.querySelector(".fim"));
+  });
+
+  // ---------- helpers de formulário ----------
+  const campo = (rot, caminho, tipo = "input", dica = "") => {
+    const v = esc(pegar(caminho));
+    const id = "c-" + caminho.replace(/\W/g, "-");
+    return `<label for="${id}">${rot}</label>${dica ? `<p class="dica">${dica}</p>` : ""}` +
+      (tipo === "textarea" ? `<textarea id="${id}" data-c="${caminho}">${v}</textarea>` : `<input id="${id}" data-c="${caminho}" value="${v}">`);
+  };
+  const pegar = c => c.split(".").reduce((o, k) => o?.[k], d);
+  const por = (c, v) => { const ks = c.split("."); const ult = ks.pop(); ks.reduce((o, k) => o[k], d)[ult] = v; };
+  const fotoEd = (rot, caminho) => {
+    const src = pegar(caminho);
+    return `<label>${rot}</label><div class="foto-ed"><div class="prev">${src ? `<img src="${esc(src)}" alt="">` : "Sem foto"}</div><div class="bts">
+      <label class="btn sec peq" style="margin:0">Enviar foto<input type="file" accept="image/*" data-foto="${caminho}" hidden></label>
+      ${src ? `<button class="btn perigo peq" data-tirar="${caminho}">Remover</button>` : ""}</div></div>`;
+  };
+  const acoesItem = (lista, i, n) => `<div class="acoes">
+    <button class="btn sec peq" data-mover="${lista}" data-i="${i}" data-dir="-1" ${i === 0 ? "disabled" : ""} aria-label="Subir">↑</button>
+    <button class="btn sec peq" data-mover="${lista}" data-i="${i}" data-dir="1" ${i === n - 1 ? "disabled" : ""} aria-label="Descer">↓</button>
+    <button class="btn perigo peq" data-apagar="${lista}" data-i="${i}">Excluir</button></div>`;
+
+  const telas = {
+    geral: () => `
+      <div class="card"><h2>Topo da página</h2>
+        ${campo("Nome da escola", "nome")}
+        ${campo("Frase principal", "slogan", "input", "Use “para” para destacar a segunda parte. Ex.: Aulas de música para todas as fases da vida")}
+        ${campo("Texto de chamada", "chamada", "textarea")}
+      </div>
+      <div class="card"><h2>Sobre a escola</h2>
+        ${campo("Primeiro parágrafo", "sobre", "textarea")}
+        ${campo("Segundo parágrafo", "sobre2", "textarea")}
+        <label>Diferenciais (um por linha)</label>
+        <textarea id="c-dif" data-linhas="diferenciais">${esc(d.diferenciais.join("\n"))}</textarea>
+      </div>`,
+    cursos: () => `<div class="card"><h2>Cursos</h2><p class="dica">A ordem aqui é a ordem no site.</p>
+      ${d.cursos.map((c, i) => `<div class="item"><div class="duas"><div>${campo("Instrumento", `cursos.${i}.nome`)}</div><div>${campo("Descrição curta", `cursos.${i}.texto`)}</div></div>${acoesItem("cursos", i, d.cursos.length)}</div>`).join("")}
+      <p><button class="btn sec" data-novo="cursos">+ Adicionar curso</button></p></div>`,
+    professores: () => `<div class="card"><h2>Professores</h2>
+      ${d.professores.map((p, i) => `<div class="item"><div class="duas"><div>${campo("Nome", `professores.${i}.nome`)}${campo("Cargo", `professores.${i}.cargo`)}</div><div>${fotoEd("Foto", `professores.${i}.foto`)}</div></div>${campo("Mini biografia", `professores.${i}.bio`, "textarea")}${acoesItem("professores", i, d.professores.length)}</div>`).join("")}
+      <p><button class="btn sec" data-novo="professores">+ Adicionar professor</button></p></div>`,
+    fotos: () => `<div class="card"><h2>Foto de capa</h2><p class="dica">Aparece no topo das três versões. Sem foto, o site mostra o selo da Dueto.</p>${fotoEd("Capa", "fotoCapa")}</div>
+      <div class="card"><h2>Galeria</h2><div class="galgrid">
+      ${d.galeria.map((g, i) => `<div class="item">${fotoEd("Foto " + (i + 1), `galeria.${i}.foto`)}${campo("Legenda", `galeria.${i}.legenda`)}${acoesItem("galeria", i, d.galeria.length)}</div>`).join("")}
+      </div><p><button class="btn sec" data-novo="galeria">+ Adicionar foto</button></p></div>`,
+    depoimentos: () => `<div class="card"><h2>Depoimentos</h2><p class="dica">Use só depoimentos reais, com autorização do aluno.</p>
+      ${d.depoimentos.map((x, i) => `<div class="item">${campo("Texto", `depoimentos.${i}.texto`, "textarea")}${campo("Nome", `depoimentos.${i}.autor`)}${acoesItem("depoimentos", i, d.depoimentos.length)}</div>`).join("")}
+      <p><button class="btn sec" data-novo="depoimentos">+ Adicionar depoimento</button></p></div>`,
+    contato: () => `<div class="card"><h2>Contato</h2><div class="duas">
+      <div>${campo("WhatsApp (usado nos botões)", "whatsapp")}</div><div>${campo("Telefone", "telefone")}</div>
+      <div>${campo("E-mail", "email")}</div><div>${campo("Instagram (sem @)", "instagram")}</div></div>
+      ${campo("Endereço", "endereco")}</div>
+      <div class="card"><h2>Horários</h2>
+      ${d.horarios.map((h, i) => `<div class="item"><div class="duas"><div>${campo("Dia", `horarios.${i}.dia`)}</div><div>${campo("Horário", `horarios.${i}.hora`)}</div></div>${acoesItem("horarios", i, d.horarios.length)}</div>`).join("")}
+      <p><button class="btn sec" data-novo="horarios">+ Adicionar linha</button></p></div>`
+  };
+  const NOVOS = {
+    cursos: { nome: "Novo instrumento", texto: "" },
+    professores: { nome: "Novo professor", cargo: "", bio: "", foto: "" },
+    galeria: { foto: "", legenda: "" },
+    depoimentos: { texto: "", autor: "" },
+    horarios: { dia: "", hora: "" }
+  };
+
+  function desenhar() {
+    const titulo = ABAS.find(a => a[0] === aba)[1];
+    $("conteudo").innerHTML = `<div class="topo"><h1>${titulo}</h1><div class="ver">${DUETO_VERSOES.filter(v => v.arq !== "admin.html").map(v => `<a class="btn sec peq" href="${v.arq}">Ver ${v.nome}</a>`).join("")}</div></div>
+      <div class="aviso">Protótipo: as alterações ficam salvas só neste navegador. Na versão final, ficarão no servidor e aparecerão para todos os visitantes.</div>` + telas[aba]();
+    document.querySelectorAll("aside [role=tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.aba === aba));
+  }
+  const marcar = () => { sujo = true; $("st").textContent = "Alterações não salvas"; $("st").className = "st sujo"; };
+
+  // ---------- eventos ----------
+  $("conteudo").addEventListener("input", e => {
+    const t = e.target;
+    if (t.dataset.c) { por(t.dataset.c, t.value); marcar(); }
+    if (t.dataset.linhas) { d[t.dataset.linhas] = t.value.split("\n").map(s => s.trim()).filter(Boolean); marcar(); }
+  });
+  $("conteudo").addEventListener("change", async e => {
+    const t = e.target;
+    if (!t.dataset.foto || !t.files[0]) return;
+    try { por(t.dataset.foto, await reduzir(t.files[0])); marcar(); desenhar(); }
+    catch (err) { $("st").textContent = "Não consegui ler essa imagem."; }
+  });
+  $("conteudo").addEventListener("click", e => {
+    const t = e.target.closest("button");
+    if (!t) return;
+    const ds = t.dataset;
+    if (ds.novo) d[ds.novo].push({ ...NOVOS[ds.novo] });
+    else if (ds.apagar) d[ds.apagar].splice(+ds.i, 1);
+    else if (ds.mover) { const l = d[ds.mover], i = +ds.i, j = i + +ds.dir; [l[i], l[j]] = [l[j], l[i]]; }
+    else if (ds.tirar) por(ds.tirar, "");
+    else return;
+    marcar(); desenhar();
+  });
+
+  // Reduz a foto para no máximo 1200 px e JPEG, para caber no navegador
+  function reduzir(arq) {
+    return new Promise((ok, falha) => {
+      const img = new Image();
+      img.onload = () => {
+        const m = 1200, k = Math.min(1, m / Math.max(img.width, img.height));
+        const c = document.createElement("canvas");
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(img.src);
+        ok(c.toDataURL("image/jpeg", 0.8));
+      };
+      img.onerror = falha;
+      img.src = URL.createObjectURL(arq);
+    });
+  }
+
+  $("salvar").onclick = () => {
+    try { duetoSalvar(d); sujo = false; $("st").textContent = "Salvo. Abra uma versão do site para ver."; $("st").className = "st ok"; }
+    catch (e) { $("st").textContent = "Não coube no navegador: use menos fotos ou fotos menores."; $("st").className = "st sujo"; }
+  };
+  let confirmar = false;
+  $("restaurar").onclick = () => {
+    if (!confirmar) { confirmar = true; $("restaurar").textContent = "Clique de novo para confirmar"; setTimeout(() => { confirmar = false; $("restaurar").textContent = "Restaurar conteúdo original"; }, 4000); return; }
+    try { localStorage.removeItem(DUETO_CHAVE); } catch (e) {}
+    d = duetoCarregar(); confirmar = false; $("restaurar").textContent = "Restaurar conteúdo original";
+    sujo = false; $("st").textContent = "Conteúdo original restaurado"; $("st").className = "st ok"; desenhar();
+  };
+  $("copiar").onclick = async () => {
+    try { await navigator.clipboard.writeText(JSON.stringify(d, null, 2)); $("st").textContent = "Dados copiados"; }
+    catch (e) { $("st").textContent = "Não foi possível copiar aqui."; }
+  };
+  addEventListener("beforeunload", e => { if (sujo) e.preventDefault(); });
+}
+</script>
+</body>
+</html>

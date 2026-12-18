@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sites conceituais da Dueto</title>
+<meta name="claude:search" content="Página de entrada de um protótipo de site para uma academia de música. Apresenta três experiências imersivas para comparar, concerto, toque interativo e partitura, além de três layouts tradicionais e um painel admin para editar textos e fotos. Fundo azul com o selo da escola.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@600&family=Libre+Baskerville&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#1D4570}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--azul);color:#fff;font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1160px;margin:0 auto;padding:48px 20px 64px}
+.topo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.topo img{width:140px}
+h1{font:600 clamp(34px,5vw,52px)/1.05 "Cormorant SC",serif;margin:0}
+.topo p{margin:10px 0 0;opacity:.85;max-width:620px}
+@media(max-width:600px){.topo{grid-template-columns:1fr}.topo img{width:110px}}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:40px}
+a.card{display:flex;flex-direction:column;text-decoration:none;color:var(--azul);background:#fff;border-radius:14px;overflow:hidden;transition:transform .2s}
+a.card:hover{transform:translateY(-4px)}
+a.card:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.amostra{height:150px;display:grid;place-items:center;font-size:30px}
+.card div.t{padding:18px 20px 22px}
+.card h2{margin:0 0 6px;font:400 21px "Libre Baskerville",serif}
+.card p{margin:0;color:#4d5b6b;font-size:14px}
+.a{background:#1D4570;color:#e8c9a6;font:600 40px "Cormorant SC",serif;border-bottom:6px solid #a8642a}
+.b{background:linear-gradient(90deg,#ff6b4a 0 25%,#3aa0ff 0 50%,#2ec4a6 0 75%,#ffc532 0);color:#fff;font:800 40px system-ui}
+.c{background:#FEFEFF;color:#1D4570;font:400 40px "Libre Baskerville",serif;border-bottom:1px solid #1d457033}
+.x1{background:radial-gradient(circle at 50% 40%,#3a2c18,#070d16 70%);color:#d9b27c;font:600 40px "Cormorant SC",serif}
+.x2{background:#0e2440;color:#fff;font:400 40px "Libre Baskerville",serif;background-image:repeating-linear-gradient(transparent 0 26px,#e7c08a 26px 28px);background-size:100% 112px;background-position:0 20px;background-repeat:no-repeat}
+.x3{background:#f6f3ec;color:#1D4570;font:400 36px "Libre Baskerville",serif;background-image:repeating-linear-gradient(transparent 0 14px,#13263f 14px 15px);background-size:100% 75px;background-position:0 38px;background-repeat:no-repeat}
+.antigos{margin-top:22px;font-size:14px;opacity:.85}
+.adm{background:#eef2f7;color:#1D4570;font:600 18px Inter}
+.notas{margin-top:40px;border-top:1px solid #ffffff33;padding-top:24px;font-size:14px;opacity:.9;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 32px}
+.notas b{display:block;font-size:15px;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="topo"><img src="logo-branco.png" alt="Dueto Academia de Música"><div><h1>Sites conceituais da Dueto</h1><p>Três experiências imersivas com o mesmo conteúdo, tirado do site e do Instagram atuais, e um painel para editar textos e fotos. As edições do painel aparecem em todas as versões.</p></div></div>
+  <div class="grade">
+    <a class="card" href="exp-concerto.html"><div class="amostra x1">Concerto</div><div class="t"><h2>1 · Concerto</h2><p>A página abre como um palco escuro. Ao rolar, as cortinas se abrem, o holofote acende e um violino se desenha em ouro.</p></div></a>
+    <a class="card" href="exp-toque.html"><div class="amostra x2">Toque</div><div class="t"><h2>2 · Toque você mesmo</h2><p>O visitante passa o dedo nas cordas, toca um teclado de piano e ouve cada instrumento. Com som.</p></div></a>
+    <a class="card" href="exp-partitura.html"><div class="amostra x3">𝄞 Partitura</div><div class="t"><h2>3 · Partitura</h2><p>A rolagem vira um passeio horizontal por uma pauta. Cada seção é um compasso e as notas acendem, e podem soar, ao passar.</p></div></a>
+    <a class="card" href="admin.html"><div class="amostra adm">Painel admin · senha “dueto”</div><div class="t"><h2>Painel admin</h2><p>Edite textos, cursos, professores, depoimentos, contato e horários, e envie fotos. Vale para todas as versões.</p></div></a>
+  </div>
+  <p class="antigos">Primeira rodada, layouts tradicionais: <a href="versao-a.html">A · Clássica</a> · <a href="versao-b.html">B · Vibrante</a> · <a href="versao-c.html">C · Minimalista</a></p>
+  <div class="notas">
+    <div><b>Fotos</b>As fotos ainda são desenhos provisórios. Envie fotos reais pelo painel para ver o resultado.</div>
+    <div><b>Painel</b>É uma demonstração: os dados ficam só no navegador de quem edita. A versão final terá login real e salvará no servidor.</div>
+    <div><b>Conteúdo</b>Textos, professores, depoimentos e horários vêm do site atual da escola.</div>
+  </div>
+</div>
+<script src="data.js"></script>
+</body>
+</html>

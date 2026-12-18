@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dueto · Experiência Partitura</title>
+<meta name="claude:search" content="Site imersivo de uma academia de música em forma de partitura. A rolagem vira um passeio horizontal por uma pauta: cada seção é um compasso, os instrumentos são notas que acendem ao passar pela linha de leitura e podem soar. Termina com a barra final e o contato por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&family=Noto+Music&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#f6f3ec;--tinta:#13263f;--azul:#1D4570;--sub:#5a6676;--ouro:#b8863b;--linha:#13263f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;line-height:1.08;margin:0;color:var(--azul)}
+a{color:inherit}
+img{max-width:100%;display:block}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;background:var(--azul);color:#fff;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:15px}
+.btn.cl{background:transparent;color:var(--azul);border:1px solid var(--azul)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
+.topo{position:fixed;top:38px;left:0;right:0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px 18px;background:#f6f3eccc;backdrop-filter:blur(6px)}
+.topo img{height:36px}
+.topo .ouvir{margin-left:auto;min-height:40px;padding:0 14px;font-size:13px}
+.topo .btn:last-child{min-height:40px;padding:0 16px;font-size:13px}
+@media(max-width:520px){.topo .btn:last-child{display:none}}
+/* pista horizontal */
+.pista{position:relative}
+.vista{position:sticky;top:38px;height:calc(100vh - 38px);overflow:hidden}
+.trilho{display:flex;height:100%;will-change:transform;padding-top:56px}
+.cmp{flex:none;height:100%;display:grid;grid-template-rows:minmax(0,1fr) 110px minmax(0,1.25fr);padding:0 clamp(24px,4vw,64px);position:relative}
+.cmp .cima{display:flex;align-items:flex-end;padding-bottom:22px;gap:28px}
+.cmp .baixo{padding-top:24px;overflow:hidden}
+.pauta{position:relative;background:repeating-linear-gradient(to bottom,transparent 0 19px,var(--linha) 19px 20.4px) 0 4px/100% 104px no-repeat;margin:0 calc(-1*clamp(24px,4vw,64px))}
+.pauta::after{content:"";position:absolute;right:0;top:23px;height:81.4px;width:1.4px;background:var(--linha)}
+.cmp.fim .pauta::after{width:10px;right:0;box-shadow:-8px 0 0 -6px var(--linha)}
+.clave{position:absolute;left:6px;top:4px;font:88px/1 "Noto Music",serif;color:var(--tinta)}
+.tempo{position:absolute;left:70px;top:20px;font:700 38px/40px "Libre Baskerville",serif;color:var(--tinta);display:grid}
+/* leitura */
+.leitura{position:absolute;top:56px;bottom:0;left:50%;width:2px;background:linear-gradient(transparent,var(--ouro) 20%,var(--ouro) 80%,transparent);opacity:.55;z-index:5;pointer-events:none}
+.leitura::before{content:"";position:absolute;inset:0 -14px;background:linear-gradient(90deg,transparent,#b8863b22,transparent)}
+/* notas */
+.pauta .nota{margin-left:clamp(24px,4vw,64px)}
+.nota{position:absolute;width:26px;height:18px;transform:translateX(-50%);transition:transform .3s}
+.nota .cab{position:absolute;inset:0;background:var(--tinta);border-radius:50%;transform:rotate(-22deg);transition:background .3s,box-shadow .3s}
+.nota .haste{position:absolute;right:1px;bottom:8px;width:2.2px;height:70px;background:var(--tinta)}
+.nota.viva{transform:translateX(-50%) scale(1.35)}
+.nota.viva .cab{background:var(--ouro);box-shadow:0 0 24px #b8863b}
+.rot{position:absolute;transform:translateX(-50%);text-align:center;width:min(250px,60vw)}
+.rot h3{font-size:clamp(24px,3.2vw,38px)}
+.rot p{font-size:14px;color:var(--sub);margin:6px 0 0}
+/* conteúdo dos compassos */
+.abre h1{font-size:clamp(34px,min(7vw,8.5vh),96px);max-width:12ch}
+.abre h1 i{color:var(--ouro)}
+.abre .baixo{padding-top:44px}
+.abre .baixo p{max-width:min(520px,82vw);color:var(--sub);font-size:17px;margin:0 0 20px}
+.seta{font-size:14px;color:var(--ouro);font-weight:600;display:flex;align-items:center;gap:8px}
+.seta span{display:inline-block;animation:vai 1.6s infinite}
+@keyframes vai{50%{transform:translateX(8px)}}
+.tit{font-size:clamp(30px,min(6vw,8vh),80px)}
+.mini{font:italic 15px "Libre Baskerville",serif;color:var(--ouro)}
+.txt{max-width:min(560px,82vw);color:var(--sub);font-size:16px}
+.txt p{margin:0 0 12px}
+.lista-dif{max-width:min(320px,82vw);display:flex;flex-direction:column;gap:6px;font-size:14px}
+.lista-dif span::before{content:"♩ ";color:var(--ouro)}
+.prof{position:absolute;transform:translateX(-50%);width:200px;text-align:left}
+.prof .foto{aspect-ratio:1;overflow:hidden;border-radius:50%;width:110px;border:3px solid var(--tinta)}
+.prof .foto img{width:100%;height:100%;object-fit:cover}
+.prof h3{font-size:19px;margin-top:10px}
+.prof .c{font-size:13px;color:var(--ouro);font-weight:600}
+.prof p{font-size:12.5px;color:var(--sub);margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.fio{position:absolute;width:1.4px;background:var(--tinta);transform:translateX(-50%)}
+.ft{position:absolute;transform:translateX(-50%) rotate(var(--r));background:#fff;padding:8px 8px 10px;box-shadow:0 8px 24px #13263f22;width:clamp(150px,18vw,230px)}
+.ft .img{aspect-ratio:1;overflow:hidden}
+.ft img{width:100%;height:100%;object-fit:cover}
+.ft small{display:block;font:italic 12px "Libre Baskerville",serif;color:var(--sub);margin-top:6px}
+.letra{position:absolute;transform:translateX(-50%);width:min(320px,70vw)}
+.letra p{font:italic clamp(17px,2vw,22px)/1.4 "Libre Baskerville",serif;margin:0 0 8px;color:var(--tinta)}
+.letra cite{font-style:normal;font-size:13px;color:var(--ouro);font-weight:600}
+.ph{width:100%;height:100%;display:grid;place-items:center;align-content:center;gap:6px;background:#e7e2d6;color:#13263f88;font:italic 12px "Libre Baskerville",serif;text-align:center;padding:8px}
+.ph svg{width:34%;max-width:70px}
+/* contato vertical */
+.contato{background:var(--azul);color:#fff;padding:14vh clamp(20px,6vw,80px)}
+.contato h2{color:#fff;font-size:clamp(40px,7vw,96px)}
+.contato .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin-top:48px;padding-top:24px;border-top:1px solid #ffffff44;font-size:15px}
+.contato small{display:block;color:#ffffffaa;margin-bottom:6px}
+.contato .h{display:flex;justify-content:space-between;gap:10px}
+.contato .btn{background:#fff;color:var(--azul);margin-top:32px}
+footer{padding:22px;text-align:center;font-size:13px;color:var(--sub)}
+@media(max-height:620px){.cmp{grid-template-rows:minmax(0,1fr) 110px minmax(0,1fr)}.rot p,.prof p{display:none}}
+@media(prefers-reduced-motion:reduce){.seta span{animation:none}.nota{transition:none}}
+</style>
+</head>
+<body>
+<div class="topo"><img src="icone-azul.png" alt="Dueto"><button class="btn cl ouvir" id="b-ouvir" aria-pressed="false">♪ Ouvir a partitura</button><a class="btn" id="wa1" href="#">Aula experimental</a></div>
+<div class="pista" id="pista"><div class="vista" id="vista"><div class="trilho" id="trilho"></div><div class="leitura"></div></div></div>
+<div id="fim"></div>
+<footer id="rodape"></footer>
+<script src="data.js"></script>
+<script>
+{
+  duetoBarra("exp-partitura.html");
+  const d = duetoCarregar();
+  const $ = id => document.getElementById(id);
+  const wa = waLink(d.whatsapp, "Olá! Gostaria de agendar uma aula experimental na Dueto.");
+  $("wa1").href = wa;
+  $("rodape").textContent = `© ${new Date().getFullYear()} ${d.nome}`;
+  const [a, ...b] = d.slogan.split(" para ");
+
+  // altura de cada linha/espaço da pauta (de cima para baixo), em px dentro da faixa de 110px
+  const POS = [4, 14, 24, 34, 44, 54, 64, 74, 84];
+  const MIDI = [77, 76, 74, 72, 71, 69, 67, 65, 64];
+  let idx = 0;
+  const notaEm = (x, p) => `<div class="nota" data-m="${MIDI[p]}" style="left:${x}px;top:${POS[p]}px"><div class="cab"></div><div class="haste"></div></div>`;
+
+  const nC = d.cursos.length, nP = d.professores.length, nG = d.galeria.length, nD = d.depoimentos.length;
+  const passoC = 300, passoP = 250, passoG = 260, passoD = 360;
+  const VW = () => innerWidth;
+
+  function compassos() {
+    const vw = VW();
+    const wC = Math.max(vw, nC * passoC + 200), wP = Math.max(vw, nP * passoP + 160), wG = Math.max(vw, nG * passoG + 160), wD = Math.max(vw, nD * passoD + 160);
+    return `
+    <div class="cmp abre" style="width:${Math.max(vw, 900)}px">
+      <div class="cima"><h1>${esc(a)}${b.length ? ` <i>para ${esc(b.join(" para "))}</i>` : ""}</h1></div>
+      <div class="pauta"><span class="clave" aria-hidden="true">𝄞</span><span class="tempo" aria-hidden="true"><span>4</span><span>4</span></span>${notaEm(Math.max(vw, 900) * .62, 4)}${notaEm(Math.max(vw, 900) * .72, 2)}${notaEm(Math.max(vw, 900) * .82, 0)}</div>
+      <div class="baixo"><p>${esc(d.chamada)}</p><div class="seta">Role para tocar a partitura <span>→</span></div></div>
+    </div>
+    <div class="cmp" style="width:${Math.max(vw, 1000)}px" id="escola">
+      <div class="cima"><div><div class="mini">Compasso 2 · A escola</div><h2 class="tit">Feita com escuta e cuidado</h2></div></div>
+      <div class="pauta">${[.15, .3, .45, .6, .75, .9].map((f, i) => notaEm(Math.max(vw, 1000) * f, [6, 5, 4, 2, 3, 1][i])).join("")}</div>
+      <div class="baixo" style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:36px"><div class="txt"><p>${esc(d.sobre)}</p></div><div class="lista-dif">${d.diferenciais.map(x => `<span>${esc(x)}</span>`).join("")}</div></div>
+    </div>
+    <div class="cmp" style="width:${wC}px" id="cursos">
+      <div class="cima"><div><div class="mini">Compasso 3 · Instrumentos</div><h2 class="tit">Cada aluno, uma nota</h2></div></div>
+      <div class="pauta">${d.cursos.map((c, i) => notaEm(160 + i * passoC + passoC / 2, [7, 5, 3, 1, 4, 6][i % 6])).join("")}</div>
+      <div class="baixo" style="position:relative">${d.cursos.map((c, i) => `<div class="rot" style="left:${160 + i * passoC + passoC / 2}px"><h3>${esc(c.nome)}</h3><p>${esc(c.texto)}</p></div>`).join("")}</div>
+    </div>
+    <div class="cmp" style="width:${wP}px" id="professores">
+      <div class="cima"><div><div class="mini">Compasso 4 · Professores</div><h2 class="tit">Quem rege as aulas</h2></div></div>
+      <div class="pauta">${d.professores.map((p, i) => notaEm(140 + i * passoP + 50, [2, 4, 6, 3, 5, 1][i % 6])).join("")}</div>
+      <div class="baixo" style="position:relative">${d.professores.map((p, i) => `<div class="prof" style="left:${140 + i * passoP + 100}px;top:${(i % 2) * 18}px"><div class="foto">${fotoOu(p.foto, p.nome)}</div><h3>${esc(p.nome)}</h3><div class="c">${esc(p.cargo)}</div>${p.bio ? `<p>${esc(p.bio)}</p>` : ""}</div>`).join("")}</div>
+    </div>
+    <div class="cmp" style="width:${wG}px" id="galeria">
+      <div class="cima" style="position:relative"><div style="align-self:flex-start;padding-top:2vh"><div class="mini">Compasso 5 · Galeria</div><h2 class="tit">Em cena</h2></div></div>
+      <div class="pauta">${d.galeria.map((g, i) => notaEm(140 + i * passoG + passoG / 2, [1, 3, 5, 7, 4, 2][i % 6])).join("")}</div>
+      <div class="baixo" style="position:relative">${d.galeria.map((g, i) => `<figure class="ft" style="left:${140 + i * passoG + passoG / 2}px;top:${(i % 2) * 24}px;--r:${i % 2 ? 2.5 : -2.5}deg;margin:0"><div class="img">${fotoOu(g.foto, g.legenda)}</div><small>${esc(g.legenda)}</small></figure>`).join("")}</div>
+    </div>
+    <div class="cmp fim" style="width:${wD}px" id="depoimentos">
+      <div class="cima"><div><div class="mini">Compasso 6 · Depoimentos</div><h2 class="tit">A letra da música</h2></div></div>
+      <div class="pauta">${d.depoimentos.map((x, i) => notaEm(140 + i * passoD + passoD / 2, [4, 2, 5, 0][i % 4])).join("")}</div>
+      <div class="baixo" style="position:relative">${d.depoimentos.map((x, i) => `<div class="letra" style="left:${140 + i * passoD + passoD / 2}px"><p>“${esc(x.texto)}”</p><cite>${esc(x.autor)}</cite></div>`).join("")}</div>
+    </div>`;
+  }
+
+  $("fim").innerHTML = `<section class="contato" id="contato">
+    <h2>Fim da partitura.<br>Começo da sua.</h2>
+    <a class="btn" href="${wa}">Agendar aula experimental pelo WhatsApp →</a>
+    <div class="cols">
+      <div><small>Endereço</small>${esc(d.endereco)}</div>
+      <div><small>Contato</small>WhatsApp ${esc(d.whatsapp)}<br>Telefone ${esc(d.telefone)}<br>${esc(d.email)}<br><a href="https://www.instagram.com/${esc(d.instagram)}/">@${esc(d.instagram)}</a></div>
+      <div><small>Horários</small>${d.horarios.map(h => `<div class="h"><span>${esc(h.dia)}</span><span>${esc(h.hora)}</span></div>`).join("")}</div>
+    </div></section>`;
+
+  const tri = $("trilho"), pista = $("pista"), vista = $("vista");
+  let largura = 0, notas = [];
+  function montar() {
+    tri.innerHTML = compassos();
+    tri.style.transform = "none";
+    largura = tri.scrollWidth - innerWidth;
+    pista.style.height = (vista.offsetHeight + largura) + "px";
+    const base = tri.getBoundingClientRect().left;
+    notas = [...tri.querySelectorAll(".nota")].map(el => { const r = el.getBoundingClientRect(); return { el, x: r.left - base + r.width / 2, viva: false }; });
+    rolar();
+  }
+
+  // som opcional: cada nota soa ao passar pela linha de leitura
+  let ac = null, som = false;
+  const tocar = m => {
+    if (!som || !ac) return;
+    const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter();
+    o.type = "triangle"; o.frequency.value = 440 * 2 ** ((m - 69) / 12); f.type = "lowpass"; f.frequency.value = 2600;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.18, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + 1.1);
+    o.connect(f); f.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 1.2);
+  };
+  $("b-ouvir").onclick = () => {
+    som = !som;
+    if (som) { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); tocar(72); }
+    $("b-ouvir").textContent = som ? "♪ Som ligado" : "♪ Ouvir a partitura";
+    $("b-ouvir").setAttribute("aria-pressed", som);
+  };
+
+  function rolar() {
+    const p = Math.min(1, Math.max(0, -pista.getBoundingClientRect().top / Math.max(1, largura)));
+    const dx = p * largura;
+    tri.style.transform = `translateX(${-dx}px)`;
+    const meio = innerWidth / 2 + dx;
+    for (const n of notas) {
+      const v = Math.abs(n.x - meio) < 26;
+      if (v && !n.viva) tocar(+n.el.dataset.m);
+      if (v !== n.viva) { n.viva = v; n.el.classList.toggle("viva", v); }
+    }
+  }
+  addEventListener("scroll", rolar, { passive: true });
+  let tm; addEventListener("resize", () => { clearTimeout(tm); tm = setTimeout(montar, 150); });
+  document.fonts?.ready.then(montar);
+  montar();
+}
+</script>
+</body>
+</html>

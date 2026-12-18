@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dueto · Versão A clássica</title>
+<meta name="claude:search" content="Conceito de site para uma academia de música, versão clássica e elegante. Fundo azul profundo, tipografia serifada e tons de verniz de violino. Mostra cursos de cordas e piano, professores, galeria, depoimentos e contato por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#1D4570;--noite:#132f4d;--marfim:#f7f3ea;--branco:#FEFEFF;--verniz:#a8642a;--ink:#1c2a3a;--sub:#4d5b6b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--marfim);color:var(--ink);font:16px/1.7 "Libre Baskerville",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant SC",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,48px);color:var(--azul)}
+a{color:inherit}
+img{max-width:100%;display:block}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:38px;z-index:50;background:var(--azul);color:var(--branco);border-bottom:1px solid #ffffff22}
+header .w{display:flex;align-items:center;gap:20px;height:64px}
+header .marca{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 22px "Cormorant SC",serif}
+header .marca img{height:36px}
+header nav{display:flex;gap:18px;margin-left:auto;font-size:14px;overflow-x:auto}
+header nav a{text-decoration:none;opacity:.85;flex:none;padding:10px 0}
+header nav a:hover{opacity:1}
+@media(max-width:820px){header nav{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 26px;border-radius:2px;background:var(--verniz);color:#fff;text-decoration:none;font:700 14px "Libre Baskerville",serif;letter-spacing:.02em;border:0;cursor:pointer}
+.btn:hover{background:#8f5322}
+.btn.cl{background:transparent;border:1px solid currentColor}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--verniz);outline-offset:3px}
+header .btn{min-height:40px;padding:0 16px;margin-left:8px}
+.hero{background:var(--azul);color:var(--branco);position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;min-height:min(78vh,680px);padding-top:56px;padding-bottom:56px}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:500}
+.hero h1 em{font-style:normal;color:#e8c9a6}
+.hero p{font-size:17px;max-width:520px;opacity:.9;margin:22px 0 30px}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:12px}
+.hero .arte{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.hero .arte img.logo{width:78%;opacity:.95}
+.hero .arte img.capa{width:100%;height:100%;object-fit:cover;border:8px solid #ffffff18}
+.hero .linhas{position:absolute;inset:0;pointer-events:none;opacity:.12;background:repeating-linear-gradient(90deg,transparent 0 46px,#fff 46px 47px)}
+@media(max-width:760px){.hero .w{grid-template-columns:1fr}.hero .arte{max-width:320px;margin:0 auto}}
+section{padding:88px 0}
+.sobre .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.sobre p{color:var(--sub);margin:18px 0 0}
+.sobre ul{list-style:none;padding:0;margin:0;border-top:1px solid #1d457033}
+.sobre li{padding:16px 0;border-bottom:1px solid #1d457033;display:flex;gap:14px;align-items:baseline}
+.sobre li::before{content:"";width:8px;height:8px;flex:none;background:var(--verniz);transform:rotate(45deg)}
+@media(max-width:760px){.sobre .w{grid-template-columns:1fr}}
+.cursos{background:var(--branco)}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;margin-top:40px;background:#1d457022;border:2px solid #1d457022}
+.curso{background:var(--branco);padding:32px 24px}
+.curso span{font:600 14px "Cormorant SC",serif;color:var(--verniz)}
+.curso h3{font-size:30px;color:var(--azul);margin:6px 0 10px}
+.curso p{margin:0;color:var(--sub);font-size:15px}
+.profs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px;margin-top:40px}
+.prof .foto{aspect-ratio:4/5;overflow:hidden;background:var(--azul)}
+.prof .foto img{width:100%;height:100%;object-fit:cover}
+.prof h3{font-size:26px;color:var(--azul);margin-top:14px}
+.prof .cargo{font-style:italic;color:var(--verniz);font-size:14px}
+.prof p{font-size:14px;color:var(--sub);margin:8px 0 0}
+.galeria{background:var(--noite);color:var(--branco)}
+.galeria h2{color:var(--branco)}
+.trilho{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:36px;padding-bottom:12px}
+.trilho figure{flex:0 0 min(78%,380px);margin:0;scroll-snap-align:start}
+.trilho .img{aspect-ratio:4/3;overflow:hidden}
+.trilho img{width:100%;height:100%;object-fit:cover}
+.trilho figcaption{font-size:14px;opacity:.8;margin-top:10px;font-style:italic}
+.navg{display:flex;gap:10px;margin-top:16px}
+.navg button{width:44px;height:44px;border:1px solid #ffffff55;background:none;color:#fff;font-size:20px;cursor:pointer}
+.ph{width:100%;height:100%;display:grid;place-items:center;align-content:center;gap:8px;background:linear-gradient(160deg,var(--t),#0b1d31);color:#ffffff99;font:italic 13px "Libre Baskerville",serif;text-align:center;padding:12px}
+.ph svg{width:34%;max-width:90px}
+.deps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px;margin-top:40px}
+blockquote{margin:0;padding-left:20px;border-left:2px solid var(--verniz)}
+blockquote p{font-size:18px;font-style:italic;margin:0 0 12px;color:var(--ink)}
+blockquote cite{font:600 18px "Cormorant SC",serif;font-style:normal;color:var(--azul)}
+.contato{background:var(--azul);color:var(--branco)}
+.contato h2{color:var(--branco)}
+.contato .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px}
+.contato dl{margin:24px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 24px;font-size:15px}
+.contato dt{font:600 17px "Cormorant SC",serif;color:#e8c9a6}
+.contato dd{margin:0}
+.hor{border-top:1px solid #ffffff33}
+.hor div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #ffffff33}
+@media(max-width:760px){.contato .w{grid-template-columns:1fr}}
+footer{background:#0e2238;color:#ffffffaa;font-size:13px;padding:28px 0}
+footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+footer img{height:44px}
+.flutua{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 20px #0004}
+.flutua svg{width:30px;fill:#fff}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <a class="marca" href="#inicio"><img src="icone-branco.png" alt=""><span id="h-nome">Dueto</span></a>
+  <nav><a href="#sobre">A escola</a><a href="#cursos">Cursos</a><a href="#professores">Professores</a><a href="#galeria">Galeria</a><a href="#contato">Contato</a></nav>
+  <a class="btn" id="h-wa" href="#">Aula experimental</a>
+</div></header>
+<main id="app"></main>
+<footer><div class="w"><img src="logo-branco.png" alt="Dueto Academia de Música"><span id="f-txt"></span></div></footer>
+<a class="flutua" id="fl-wa" href="#" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.8-4.2-.1-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+<script src="data.js"></script>
+<script>
+{
+  duetoBarra("versao-a.html");
+  const d = duetoCarregar();
+  const wa = waLink(d.whatsapp, "Olá! Gostaria de agendar uma aula experimental na Dueto.");
+  const [t1, ...resto] = d.slogan.split(" para ");
+  document.getElementById("h-nome").textContent = d.nome.split(" ")[0];
+  for (const id of ["h-wa", "fl-wa"]) document.getElementById(id).href = wa;
+  document.getElementById("f-txt").textContent = `© ${new Date().getFullYear()} ${d.nome} · ${d.endereco}`;
+  const arte = d.fotoCapa ? `<img class="capa" src="${esc(d.fotoCapa)}" alt="">` : `<img class="logo" src="logo-branco.png" alt="Selo da Dueto Academia de Música">`;
+  document.getElementById("app").innerHTML = `
+  <div class="hero" id="inicio"><div class="linhas"></div><div class="w">
+    <div>
+      <h1>${esc(t1)}${resto.length ? `<br><em>para ${esc(resto.join(" para "))}</em>` : ""}</h1>
+      <p>${esc(d.chamada)}</p>
+      <div class="acoes"><a class="btn" href="${wa}">Agendar aula experimental</a><a class="btn cl" href="#cursos">Conhecer os cursos</a></div>
+    </div>
+    <div class="arte">${arte}</div>
+  </div></div>
+  <section class="sobre" id="sobre"><div class="w">
+    <div><h2>Uma escola de música feita com escuta e cuidado</h2><p>${esc(d.sobre)}</p><p>${esc(d.sobre2)}</p></div>
+    <ul>${d.diferenciais.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+  </div></section>
+  <section class="cursos" id="cursos"><div class="w">
+    <h2>Cursos</h2>
+    <div class="grade">${d.cursos.map((c, i) => `<div class="curso"><span>Instrumento ${i + 1}</span><h3>${esc(c.nome)}</h3><p>${esc(c.texto)}</p></div>`).join("")}</div>
+  </div></section>
+  <section id="professores"><div class="w">
+    <h2>Professores</h2>
+    <div class="profs">${d.professores.map(p => `<article class="prof"><div class="foto">${fotoOu(p.foto, p.nome)}</div><h3>${esc(p.nome)}</h3><div class="cargo">${esc(p.cargo)}</div>${p.bio ? `<p>${esc(p.bio)}</p>` : ""}</article>`).join("")}</div>
+  </div></section>
+  <section class="galeria" id="galeria"><div class="w">
+    <h2>Recitais, orquestra e o nosso espaço</h2>
+    <div class="trilho" id="trilho">${d.galeria.map(g => `<figure><div class="img">${fotoOu(g.foto, g.legenda, "#2a5a8c")}</div><figcaption>${esc(g.legenda)}</figcaption></figure>`).join("")}</div>
+    <div class="navg"><button id="ant" aria-label="Anterior">‹</button><button id="prox" aria-label="Próxima">›</button></div>
+  </div></section>
+  <section id="depoimentos"><div class="w">
+    <h2>O que dizem os alunos</h2>
+    <div class="deps">${d.depoimentos.map(x => `<blockquote><p>“${esc(x.texto)}”</p><cite>${esc(x.autor)}</cite></blockquote>`).join("")}</div>
+  </div></section>
+  <section class="contato" id="contato"><div class="w">
+    <div><h2>Venha conhecer a Dueto</h2>
+      <dl><dt>Endereço</dt><dd>${esc(d.endereco)}</dd><dt>WhatsApp</dt><dd>${esc(d.whatsapp)}</dd><dt>Telefone</dt><dd>${esc(d.telefone)}</dd><dt>E-mail</dt><dd>${esc(d.email)}</dd><dt>Instagram</dt><dd><a href="https://www.instagram.com/${esc(d.instagram)}/">@${esc(d.instagram)}</a></dd></dl>
+      <p style="margin-top:28px"><a class="btn" href="${wa}">Agendar aula experimental</a></p>
+    </div>
+    <div><h3 style="font-size:28px;margin-bottom:16px">Horários</h3><div class="hor">${d.horarios.map(h => `<div><span>${esc(h.dia)}</span><span>${esc(h.hora)}</span></div>`).join("")}</div></div>
+  </div></section>`;
+  const tr = document.getElementById("trilho");
+  const passo = dir => tr.scrollBy({ left: dir * tr.clientWidth * 0.8, behavior: "smooth" });
+  document.getElementById("ant").onclick = () => passo(-1);
+  document.getElementById("prox").onclick = () => passo(1);
+  tr.tabIndex = 0;
+  tr.addEventListener("keydown", e => { if (e.key === "ArrowLeft") passo(-1); if (e.key === "ArrowRight") passo(1); });
+}
+</script>
+</body>
+</html>

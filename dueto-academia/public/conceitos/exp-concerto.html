@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dueto · Experiência Concerto</title>
+<meta name="claude:search" content="Site imersivo de uma academia de música em forma de concerto. A página abre como um palco escuro: ao rolar, as cortinas se abrem, um holofote acende e um violino se desenha em traço dourado. Cada seção entra como um movimento de uma peça, até o finale com o contato.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--noite:#070d16;--azul:#1D4570;--ouro:#d9b27c;--marfim:#f4efe4;--sub:#a9b4c2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:40px}
+body{margin:0;background:var(--noite);color:var(--marfim);font:17px/1.7 "Libre Baskerville",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant SC",Georgia,serif;font-weight:500;line-height:1;margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+#poeira{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1}
+/* abertura */
+.palco{height:340vh;position:relative}
+.cena{position:sticky;top:38px;height:calc(100vh - 38px);overflow:hidden;display:grid;place-items:center}
+.luz{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,rgba(255,226,170,calc(.28*var(--l,0))) 0,rgba(29,69,112,calc(.35*var(--l,0))) calc(var(--r,0)*1%),transparent calc(var(--r,0)*1% + 18%))}
+.cortina{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#13294a 0 34px,#0d1e38 34px 52px,#16305a 52px 70px);box-shadow:inset -40px 0 60px #0008;z-index:3;transition:none}
+.cortina.e{left:0;transform:translateX(calc(var(--c,0)*-100%))}
+.cortina.d{right:0;transform:translateX(calc(var(--c,0)*100%));box-shadow:inset 40px 0 60px #0008}
+.cortina::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(#0000,#0006)}
+.convite{position:absolute;z-index:4;text-align:center;bottom:8vh;left:0;right:0;font:italic 15px "Cormorant Garamond",serif;color:var(--ouro);opacity:calc(1 - var(--c,0)*3);letter-spacing:.04em}
+.convite span{display:block;font-size:26px;animation:desce 2s infinite}
+@keyframes desce{50%{transform:translateY(8px)}}
+.violino{position:relative;z-index:2;height:min(72vh,640px);width:auto;overflow:visible}
+.violino path{fill:none;stroke:var(--ouro);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(217,178,124,.55))}
+.titulo{position:absolute;z-index:2;left:0;right:0;text-align:center;padding:0 20px;pointer-events:none}
+.titulo h1{font-size:clamp(64px,13vw,190px);letter-spacing:.06em;opacity:var(--t1,0);transform:translateY(calc((1 - var(--t1,0))*30px));text-shadow:0 0 40px #000}
+.titulo p{font:italic clamp(20px,2.6vw,30px)/1.3 "Cormorant Garamond",serif;color:var(--ouro);opacity:var(--t2,0);margin:14px 0 0;text-shadow:0 0 20px #000}
+.capa{position:absolute;inset:0;z-index:1;opacity:calc(var(--l,0)*.35)}
+.capa img{width:100%;height:100%;object-fit:cover;filter:grayscale(.4)}
+/* topo fixo */
+.topo{position:fixed;top:38px;left:0;right:0;z-index:20;display:flex;align-items:center;gap:16px;padding:14px clamp(16px,3vw,36px);pointer-events:none}
+.topo>*{pointer-events:auto}
+.topo img{height:42px}
+.topo .wa{margin-left:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid var(--ouro);color:var(--ouro);text-decoration:none;font:600 17px "Cormorant SC",serif;letter-spacing:.06em;background:#070d16aa;backdrop-filter:blur(6px);transition:background .3s,color .3s}
+.btn:hover,.btn.cheio{background:var(--ouro);color:var(--noite)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
+/* movimentos */
+.mov{position:relative;padding:18vh clamp(20px,6vw,90px);max-width:1300px;margin:0 auto}
+.rotulo{font:italic 18px "Cormorant Garamond",serif;color:var(--ouro);display:flex;align-items:center;gap:14px}
+.rotulo::after{content:"";height:1px;width:80px;background:var(--ouro);opacity:.6}
+.mov h2{font-size:clamp(46px,8vw,120px);margin:18px 0 28px}
+.mov .txt{max-width:640px;color:var(--sub)}
+.mov .txt p{margin:0 0 18px}
+.aparece{opacity:0;transform:translateY(50px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.aparece.on{opacity:1;transform:none}
+.difs{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:40px;font:500 20px "Cormorant Garamond",serif;color:var(--marfim)}
+.difs span::before{content:"♪ ";color:var(--ouro)}
+.curso{min-height:80vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:center;border-top:1px solid #d9b27c33;padding:8vh 0}
+.curso .num{font:500 clamp(120px,24vw,320px)/.8 "Cormorant SC",serif;color:transparent;-webkit-text-stroke:1px var(--ouro);opacity:.85}
+.curso h3{font-size:clamp(44px,7vw,96px)}
+.curso p{color:var(--sub);font-size:19px;max-width:460px;margin:16px 0 24px}
+@media(max-width:720px){.curso{grid-template-columns:1fr;min-height:auto;gap:10px}}
+.profs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:36px 24px}
+.prof .foto{aspect-ratio:3/4;overflow:hidden;filter:grayscale(1) contrast(1.1);transition:filter .6s}
+.prof:hover .foto{filter:none}
+.prof .foto img{width:100%;height:100%;object-fit:cover}
+.prof h3{font-size:28px;margin-top:14px}
+.prof .c{font:italic 17px "Cormorant Garamond",serif;color:var(--ouro)}
+.prof p{color:var(--sub);font-size:14px;margin:8px 0 0}
+.ph{width:100%;height:100%;display:grid;place-items:center;align-content:center;gap:8px;background:radial-gradient(circle at 50% 30%,#1d4570,#0a1628);color:#d9b27c99;font:italic 14px "Cormorant Garamond",serif;text-align:center;padding:10px}
+.ph svg{width:30%;max-width:80px}
+.trilho{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px}
+.trilho figure{flex:0 0 min(80%,460px);margin:0;scroll-snap-align:start}
+.trilho .img{aspect-ratio:4/3;overflow:hidden}
+.trilho img{width:100%;height:100%;object-fit:cover}
+.trilho figcaption{font:italic 16px "Cormorant Garamond",serif;color:var(--ouro);margin-top:10px}
+.navg{display:flex;gap:10px;margin-top:14px}
+.navg button{width:46px;height:46px;border:1px solid var(--ouro);background:none;color:var(--ouro);font-size:22px;cursor:pointer}
+.deps{display:grid;gap:12vh}
+.deps blockquote{margin:0;max-width:900px}
+.deps blockquote:nth-child(even){margin-left:auto;text-align:right}
+.deps p{font:italic clamp(28px,4vw,52px)/1.2 "Cormorant Garamond",serif;margin:0 0 16px}
+.deps cite{font:600 20px "Cormorant SC",serif;color:var(--ouro);font-style:normal;letter-spacing:.06em}
+.finale{text-align:center;padding-bottom:10vh}
+.finale h2{font-size:clamp(56px,11vw,160px)}
+.finale .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;text-align:left;margin-top:12vh;padding-top:30px;border-top:1px solid #d9b27c44;color:var(--sub);font-size:15px}
+.finale .info b{display:block;font:600 19px "Cormorant SC",serif;color:var(--ouro);letter-spacing:.05em;margin-bottom:6px}
+.finale .info div.h{display:flex;justify-content:space-between;gap:10px}
+footer{text-align:center;padding:30px;color:#ffffff66;font-size:13px}
+@media(prefers-reduced-motion:reduce){.aparece{opacity:1;transform:none;transition:none}.palco{height:auto}.cena{position:relative;top:0;height:100vh}.convite span{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="poeira" aria-hidden="true"></canvas>
+<div class="topo"><img src="logo-branco.png" alt="Dueto Academia de Música"><a class="btn wa" id="wa1" href="#">Aula experimental</a></div>
+<main>
+  <div class="palco" id="palco">
+    <div class="cena" id="cena">
+      <div class="capa" id="capa"></div>
+      <div class="luz"></div>
+      <svg class="violino" id="violino" viewBox="0 0 200 500" aria-hidden="true">
+        <path d="M100 70 C 84 70 84 38 100 34 C 116 30 119 56 104 56 C 95 56 95 45 102 45"/>
+        <path d="M92 176 L92 70 M108 176 L108 70"/>
+        <path d="M92 84 h-12 M108 94 h12 M92 104 h-12 M108 114 h12"/>
+        <path d="M100 176 C 132 176 152 186 153 212 C 154 238 140 247 138 262 C 136 277 128 287 128 302 C 128 316 135 322 141 331 C 161 352 168 382 166 412 C 163 456 135 479 100 479 C 65 479 37 456 34 412 C 32 382 39 352 59 331 C 65 322 72 316 72 302 C 72 287 64 277 62 262 C 60 247 46 238 47 212 C 48 186 68 176 100 176 Z"/>
+        <path d="M100 184 C 128 184 145 193 146 214 C 147 236 134 245 132 260 C 130 276 121 287 121 302 C 121 318 129 326 135 334 C 153 354 159 382 158 410 C 156 450 131 471 100 471 C 69 471 44 450 42 410 C 41 382 47 354 65 334 C 71 326 79 318 79 302 C 79 287 70 276 68 260 C 66 245 53 236 54 214 C 55 193 72 184 100 184 Z" opacity=".45"/>
+        <path d="M76 300 C 70 318 84 338 76 362 M124 300 C 130 318 116 338 124 362"/>
+        <path d="M84 350 h32"/>
+        <path d="M95 70 V 402 M98.4 70 V 402 M101.6 70 V 402 M105 70 V 402"/>
+        <path d="M90 402 L 95 458 L 105 458 L 110 402 Z"/>
+      </svg>
+      <div class="titulo" id="titulo"><h1 id="t-nome">Dueto</h1><p id="t-slogan"></p></div>
+      <div class="cortina e"></div><div class="cortina d"></div>
+      <div class="convite">Role para abrir as cortinas<span>↓</span></div>
+    </div>
+  </div>
+  <div id="app"></div>
+</main>
+<footer id="rodape"></footer>
+<script src="data.js"></script>
+<script>
+{
+  duetoBarra("exp-concerto.html");
+  const d = duetoCarregar();
+  const $ = id => document.getElementById(id);
+  const wa = waLink(d.whatsapp, "Olá! Gostaria de agendar uma aula experimental na Dueto.");
+  $("wa1").href = wa;
+  $("t-slogan").textContent = d.slogan;
+  if (d.fotoCapa) $("capa").innerHTML = `<img src="${esc(d.fotoCapa)}" alt="">`;
+  $("rodape").textContent = `© ${new Date().getFullYear()} ${d.nome} · ${d.endereco}`;
+  const romanos = ["I", "II", "III", "IV", "V", "VI"];
+  const mov = (n, nome, t) => `<div class="rotulo aparece">${romanos[n]}. ${nome}</div><h2 class="aparece">${t}</h2>`;
+
+  $("app").innerHTML = `
+  <section class="mov" id="escola">${mov(0, "Prelúdio", "A escola")}
+    <div class="txt aparece"><p>${esc(d.sobre)}</p><p>${esc(d.sobre2)}</p></div>
+    <div class="difs aparece">${d.diferenciais.map(x => `<span>${esc(x)}</span>`).join("")}</div>
+  </section>
+  <section class="mov" id="cursos">${mov(1, "Allegro", "Os instrumentos")}
+    ${d.cursos.map((c, i) => `<div class="curso"><div class="num aparece">${String(i + 1).padStart(2, "0")}</div><div class="aparece"><h3>${esc(c.nome)}</h3><p>${esc(c.texto)}</p><a class="btn" href="${waLink(d.whatsapp, "Olá! Tenho interesse nas aulas de " + c.nome + ".")}">Quero aprender ${esc(c.nome.toLowerCase())}</a></div></div>`).join("")}
+  </section>
+  <section class="mov" id="professores">${mov(2, "Andante", "Os professores")}
+    <div class="profs">${d.professores.map((p, i) => `<article class="prof aparece" style="transition-delay:${(i % 3) * 0.15}s"><div class="foto">${fotoOu(p.foto, p.nome)}</div><h3>${esc(p.nome)}</h3><div class="c">${esc(p.cargo)}</div>${p.bio ? `<p>${esc(p.bio)}</p>` : ""}</article>`).join("")}</div>
+  </section>
+  <section class="mov" id="galeria">${mov(3, "Scherzo", "Em cena")}
+    <div class="trilho aparece" id="trilho" tabindex="0">${d.galeria.map(g => `<figure><div class="img">${fotoOu(g.foto, g.legenda)}</div><figcaption>${esc(g.legenda)}</figcaption></figure>`).join("")}</div>
+    <div class="navg"><button id="ant" aria-label="Anterior">‹</button><button id="prox" aria-label="Próxima">›</button></div>
+  </section>
+  <section class="mov" id="depoimentos">${mov(4, "Adagio", "Aplausos")}
+    <div class="deps">${d.depoimentos.map(x => `<blockquote class="aparece"><p>“${esc(x.texto)}”</p><cite>${esc(x.autor)}</cite></blockquote>`).join("")}</div>
+  </section>
+  <section class="mov finale" id="contato">${mov(5, "Finale", "Sua vez de tocar")}
+    <a class="btn cheio aparece" href="${wa}">Agendar aula experimental pelo WhatsApp</a>
+    <div class="info aparece">
+      <div><b>Endereço</b>${esc(d.endereco)}</div>
+      <div><b>Contato</b>WhatsApp ${esc(d.whatsapp)}<br>Telefone ${esc(d.telefone)}<br>${esc(d.email)}<br><a href="https://www.instagram.com/${esc(d.instagram)}/">@${esc(d.instagram)}</a></div>
+      <div><b>Horários</b>${d.horarios.map(h => `<div class="h"><span>${esc(h.dia)}</span><span>${esc(h.hora)}</span></div>`).join("")}</div>
+    </div>
+  </section>`;
+
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // traço do violino
+  const caminhos = [...$("violino").querySelectorAll("path")].map(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; return [p, L]; });
+  const cena = $("cena"), palco = $("palco");
+  const lim = (x, a, b) => Math.min(1, Math.max(0, (x - a) / (b - a)));
+  function rolar() {
+    const total = palco.offsetHeight - cena.offsetHeight;
+    const p = calmo ? 1 : Math.min(1, Math.max(0, -palco.getBoundingClientRect().top / total));
+    cena.style.setProperty("--c", lim(p, 0, .22).toFixed(3));
+    cena.style.setProperty("--l", lim(p, .12, .35).toFixed(3));
+    cena.style.setProperty("--r", (lim(p, .12, .5) * 38).toFixed(2));
+    const tr = lim(p, .25, .8);
+    caminhos.forEach(([el, L], i) => { const k = lim(tr, i * .06, .45 + i * .06); el.style.strokeDashoffset = (L * (1 - k)).toFixed(1); });
+    cena.style.setProperty("--t1", lim(p, .7, .86).toFixed(3));
+    cena.style.setProperty("--t2", lim(p, .8, .95).toFixed(3));
+    $("violino").style.opacity = 1 - lim(p, .78, .95) * .75;
+  }
+  addEventListener("scroll", rolar, { passive: true });
+  addEventListener("resize", rolar);
+  rolar();
+
+  // seções entram ao aparecer
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); obs.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll(".aparece").forEach(el => obs.observe(el));
+
+  // galeria
+  const tri = $("trilho");
+  const passo = s => tri.scrollBy({ left: s * tri.clientWidth * .8, behavior: "smooth" });
+  $("ant").onclick = () => passo(-1); $("prox").onclick = () => passo(1);
+  tri.addEventListener("keydown", e => { if (e.key === "ArrowLeft") passo(-1); if (e.key === "ArrowRight") passo(1); });
+
+  // poeira dourada no ar
+  const cv = $("poeira"), cx = cv.getContext("2d");
+  let pts = [];
+  const tam = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; pts = Array.from({ length: Math.min(90, innerWidth / 12) }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, r: (Math.random() * 1.6 + .4) * devicePixelRatio, v: Math.random() * .25 + .05, f: Math.random() * 6 })); };
+  tam(); addEventListener("resize", tam);
+  const desenha = t => {
+    cx.clearRect(0, 0, cv.width, cv.height);
+    for (const q of pts) {
+      q.y -= q.v * devicePixelRatio; if (q.y < 0) q.y = cv.height;
+      cx.globalAlpha = .25 + .25 * Math.sin(t / 900 + q.f);
+      cx.fillStyle = "#d9b27c"; cx.beginPath(); cx.arc(q.x + Math.sin(t / 2000 + q.f) * 8, q.y, q.r, 0, 7); cx.fill();
+    }
+    requestAnimationFrame(desenha);
+  };
+  if (!calmo) requestAnimationFrame(desenha);
+}
+</script>
+</body>
+</html>
